@@ -1,0 +1,164 @@
+# ARBURG PdM: Erfassung (OPC UA) → InfluxDB → Bewertungsdienst (FastAPI) → PostgreSQL → Dashboard
+# Start:                docker compose up -d --build
+# Live an der Maschine: docker compose --profile live up -d
+name: arburg-pdm
+
+x-influx-env: &influx-env
+  INFLUXDB_URL: http://influxdb:8086
+  INFLUXDB_ORG: ${INFLUXDB_ORG:-pdm}
+  INFLUXDB_BUCKET_EXPERT: ${INFLUXDB_BUCKET:-arburg_expert}
+  INFLUXDB_MEASUREMENT: arburg_machine_data
+  INFLUXDB_TOKEN: ${INFLUXDB_TOKEN}
+
+x-api-env: &api-env
+  TZ: Europe/Berlin
+  DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+  PDM_MACHINE_ID: arburg_01
+  PDM_API_KEY: ${PDM_API_KEY:-}
+  PDM_ADMIN_USERNAME: ${PDM_ADMIN_USERNAME:-admin}
+  PDM_ADMIN_PASSWORD: ${PDM_ADMIN_PASSWORD}
+  PDM_TEST_USERNAME: ${PDM_TEST_USERNAME:-test}
+  PDM_TEST_PASSWORD: ${PDM_TEST_PASSWORD}
+  PDM_SESSION_HOURS: ${PDM_SESSION_HOURS:-12}
+  PDM_COOKIE_SECURE: ${PDM_COOKIE_SECURE:-false}
+  PDM_INFLUX_LOOKBACK_HOURS: ${PDM_INFLUX_LOOKBACK_HOURS:-24}
+  PDM_COMPLETED_CYCLE_COUNT: "1"
+  RAG_RETRIEVAL_MODE: ${RAG_RETRIEVAL_MODE:-lexical}
+  RAG_LLM_PROVIDER: ${RAG_LLM_PROVIDER:-groq}
+  GROQ_API_KEY: ${GROQ_API_KEY:-}
+  GROQ_MODEL: ${GROQ_MODEL:-qwen/qwen3.8-27b}
+  GROQ_QUERY_MODEL: ${GROQ_QUERY_MODEL:-groq/compound-mini}
+  <<: *influx-env
+
+x-api-volumes: &api-volumes
+  # Modell T5: Bibliothek, Konfiguration, eingefrorenes Modell, Daten (schreibgeschützt, eine Quelle mit dem Training)
+  - ./ml:/project:ro
+  # optional: Referenzdaten der Produktqualität (nicht im Repositorium, siehe ml/data/README.md)
+  - ./ml/data/product_quality:/app/product_quality_model:ro
+
+services:
+  frontend:
+    build: ./frontend
+    image: arburg-pdm-frontend:1.0
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "${PDM_BIND_ADDRESS:-127.0.0.1}:${PDM_UI_PORT:-8080}:80"
+
+  api:
+    build: ./api
+    image: arburg-pdm-api:1.0
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      influxdb:
+        condition: service_healthy
+    environment: *api-env
+    volumes: *api-volumes
+    ports:
+      - "127.0.0.1:${PDM_API_PORT:-8000}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+
+  # Einmalig: historische Zyklen aus ml/data bewerten und speichern (überspringt, wenn vorhanden oder ohne Daten)
+  backfill:
+    image: arburg-pdm-api:1.0
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment: *api-env
+    volumes: *api-volumes
+    command: ["python", "-m", "pdm_dashboard.backfill"]
+    restart: "no"
+
+  # Erfassung an der Maschine (OPC UA)
+  collector:
+    build: ./collector
+    image: arburg-pdm-collector:1.0
+    profiles: ["live"]
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      TZ: Europe/Berlin
+      OPCUA_ENDPOINT: ${OPCUA_ENDPOINT}
+      OPCUA_USERNAME: ${OPCUA_USERNAME}
+      OPCUA_PASSWORD: ${OPCUA_PASSWORD}
+      OPCUA_HEATER_SETPOINT_NODE: ${OPCUA_HEATER_SETPOINT_NODE:-}
+      OPCUA_SNAPSHOT_INTERVAL_MS: "25"
+      PDM_PROCESS_URL: http://api:8000/api/cycles/process
+      PDM_API_KEY: ${PDM_API_KEY:-}
+      <<: *influx-env
+
+  # Test ohne Maschine: gespeicherte Zyklen über den Weg des Collectors einspielen (siehe README)
+  replay:
+    image: arburg-pdm-collector:1.0
+    profiles: ["replay"]
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      PDM_PROCESS_URL: http://api:8000/api/cycles/process
+      PDM_PROJECT_ROOT: /project
+      PDM_API_KEY: ${PDM_API_KEY:-}
+      <<: *influx-env
+    volumes:
+      - ./ml:/project:ro
+      - ./replay:/out
+    entrypoint: ["python", "-m", "opcua_acquisition.replay"]
+    restart: "no"
+
+  postgres:
+    image: pgvector/pgvector:pg17            # PostgreSQL mit pgvector (Suche des Maschinenassistenten)
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "127.0.0.1:${PDM_POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pdm_postgres_data:/var/lib/postgresql/data
+      # optional: Suchindex der eigenen Maschinendokumentation (ml/data/rag/pre_pgvector.dump), beim ersten Start geladen
+      - ./ml/data/rag:/rag-seed:ro
+      - ./docker/restore-rag-index.sh:/docker-entrypoint-initdb.d/20-restore-rag-index.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  influxdb:
+    image: influxdb:2.7
+    restart: unless-stopped
+    environment:
+      TZ: Europe/Berlin
+      DOCKER_INFLUXDB_INIT_MODE: setup
+      DOCKER_INFLUXDB_INIT_USERNAME: ${INFLUXDB_ADMIN_USER:-admin}
+      DOCKER_INFLUXDB_INIT_PASSWORD: ${INFLUXDB_ADMIN_PASSWORD}
+      DOCKER_INFLUXDB_INIT_ORG: ${INFLUXDB_ORG:-pdm}
+      DOCKER_INFLUXDB_INIT_BUCKET: ${INFLUXDB_BUCKET:-arburg_expert}
+      DOCKER_INFLUXDB_INIT_ADMIN_TOKEN: ${INFLUXDB_TOKEN}
+    ports:
+      - "127.0.0.1:${PDM_INFLUX_PORT:-8086}:8086"
+    volumes:
+      - pdm_influxdb_data:/var/lib/influxdb2
+      - pdm_influxdb_config:/etc/influxdb2
+    healthcheck:
+      test: ["CMD", "influx", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  pdm_postgres_data:
+  pdm_influxdb_data:
+  pdm_influxdb_config:

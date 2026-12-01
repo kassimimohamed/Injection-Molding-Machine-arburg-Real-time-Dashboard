@@ -1,0 +1,325 @@
+{
+ "main": "A / Autoencoder",
+ "results": {
+  "A / Autoencoder": {
+   "FPR__test_seen": 0.03,
+   "MCC__test_seen": 0.4367521490764605,
+   "ROC_AUC__test_seen": 0.9133333333333334,
+   "coverage__test_seen": 2,
+   "FPR__test_unseen": 0.17886178861788618,
+   "MCC__test_unseen": 0.4154877640657609,
+   "ROC_AUC__test_unseen": 0.8147266838522045,
+   "coverage__test_unseen": 4,
+   "nozzle_recall": NaN,
+   "nozzle_phase_flagged": 0,
+   "MCC": 0.42045903120265393,
+   "ROC_AUC": 0.8524234685327811,
+   "coverage": 3,
+   "FPR_both": 0.11210762331838565,
+   "rho": {
+    "heizzone_5_setpoint_degc": -0.2058307251364745,
+    "influx_nachdruckhoehe_1_bar": -0.1905178137554425,
+    "influx_nachdruckzeit_s": 0.09055747030976041,
+    "influx_restkuehlzeit_s": 0.10488305792621848,
+    "influx_einspritzstrom_2_cm3_per_s": -0.13214266637110078
+   },
+   "max_abs_rho": 0.2058307251364745,
+   "rho_time": 0.273321848433956,
+   "threshold_CV": 0.1855441770674821,
+   "phase_flagged_normal": {
+    "test_seen": 0,
+    "test_unseen": 0
+   },
+   "nozzle": {
+    "cycles": 16,
+    "phase_flagged": 16,
+    "model_flagged": 0,
+    "recall": 1.0
+   },
+   "criteria": {
+    "K1 FPR bekannte Rezepturen ≤ 5 %": true,
+    "K2 FPR neue Rezepturen ≤ 10 %": false,
+    "K3 MCC ≥ 0,30": true,
+    "K4 ROC-AUC ≥ 0,80": true,
+    "K5 Abdeckung ≥ 4/6": false,
+    "K6 max |ρ| ≤ 0,3": true,
+    "K7 VK Grenzwert ≤ 0,20": true,
+    "K8 Recall Düse ≥ 0,90": true
+   },
+   "passed": 6
+  },
+  "A / LOF": {
+   "FPR__test_seen": 0.01,
+   "MCC__test_seen": 0.49523117069186373,
+   "ROC_AUC__test_seen": 0.9090083333333333,
+   "coverage__test_seen": 4,
+   "FPR__test_unseen": 0.14634146341463414,
+   "MCC__test_unseen": 0.40593602355630054,
+   "ROC_AUC__test_unseen": 0.8128649172670589,
+   "coverage__test_unseen": 4,
+   "nozzle_recall": NaN,
+   "nozzle_phase_flagged": 0,
+   "MCC": 0.4389772909353467,
+   "ROC_AUC": 0.8501963978094608,
+   "coverage": 4,
+   "FPR_both": 0.08520179372197309,
+   "rho": {
+    "heizzone_5_setpoint_degc": -0.2466296372532175,
+    "influx_nachdruckhoehe_1_bar": -0.23926319299983007,
+    "influx_nachdruckzeit_s": 0.1060546754751419,
+    "influx_restkuehlzeit_s": 0.09672192745157468,
+    "influx_einspritzstrom_2_cm3_per_s": -0.17545074503717906
+   },
+   "max_abs_rho": 0.2466296372532175,
+   "rho_time": 0.26015028481396196,
+   "threshold_CV": 0.07434794393590805,
+   "phase_flagged_normal": {
+    "test_seen": 0,
+    "test_unseen": 0
+   },
+   "nozzle": {
+    "cycles": 16,
+    "phase_flagged": 16,
+    "model_flagged": 0,
+    "recall": 1.0
+   },
+   "criteria": {
+    "K1 FPR bekannte Rezepturen ≤ 5 %": true,
+    "K2 FPR neue Rezepturen ≤ 10 %": false,
+    "K3 MCC ≥ 0,30": true,
+    "K4 ROC-AUC ≥ 0,80": true,
+    "K5 Abdeckung ≥ 4/6": true,
+    "K6 max |ρ| ≤ 0,3": true,
+    "K7 VK Grenzwert ≤ 0,20": true,
+    "K8 Recall Düse ≥ 0,90": true
+   },
+   "passed": 7
+  },
+  "B / T² + SPE": {
+   "FPR__test_seen": 0.04,
+   "MCC__test_seen": 0.6884993573024794,
+   "ROC_AUC__test_seen": 0.9210166666666667,
+   "coverage__test_seen": 4,
+   "FPR__test_unseen": 0.21138211382113822,
+   "MCC__test_unseen": 0.5874377316589396,
+   "ROC_AUC__test_unseen": 0.8329808094828915,
+   "coverage__test_unseen": 5,
+   "nozzle_recall": NaN,
+   "nozzle_phase_flagged": 0,
+   "MCC": 0.6277084734078019,
+   "ROC_AUC": 0.8665768465080737,
+   "coverage": 5,
+   "FPR_both": 0.13452914798206278,
+   "rho": {
+    "heizzone_5_setpoint_degc": -0.18212664734426054,
+    "influx_nachdruckhoehe_1_bar": -0.08466064835409998,
+    "influx_nachdruckzeit_s": 0.0715762126068232,
+    "influx_restkuehlzeit_s": 0.09820466283711093,
+    "influx_einspritzstrom_2_cm3_per_s": -0.13988519424630289
+   },
+   "max_abs_rho": 0.18212664734426054,
+   "rho_time": 0.2243937964229444,
+   "threshold_CV": 0.30123848756322386,
+   "phase_flagged_normal": {
+    "test_seen": 0,
+    "test_unseen": 0
+   },
+   "nozzle": {
+    "cycles": 16,
+    "phase_flagged": 16,
+    "model_flagged": 0,
+    "recall": 1.0
+   },
+   "criteria": {
+    "K1 FPR bekannte Rezepturen ≤ 5 %": true,
+    "K2 FPR neue Rezepturen ≤ 10 %": false,
+    "K3 MCC ≥ 0,30": true,
+    "K4 ROC-AUC ≥ 0,80": true,
+    "K5 Abdeckung ≥ 4/6": true,
+    "K6 max |ρ| ≤ 0,3": true,
+    "K7 VK Grenzwert ≤ 0,20": false,
+    "K8 Recall Düse ≥ 0,90": true
+   },
+   "passed": 6
+  }
+ },
+ "analysis": {
+  "position": [
+   {
+    "set": "test_seen",
+    "position": 2,
+    "cycles": 1,
+    "false_alarms": 1,
+    "relabelled": 0,
+    "false_alarms_relabelled": 0
+   },
+   {
+    "set": "test_seen",
+    "position": 3,
+    "cycles": 1,
+    "false_alarms": 0,
+    "relabelled": 0,
+    "false_alarms_relabelled": 0
+   },
+   {
+    "set": "test_seen",
+    "position": 4,
+    "cycles": 9,
+    "false_alarms": 1,
+    "relabelled": 0,
+    "false_alarms_relabelled": 0
+   },
+   {
+    "set": "test_seen",
+    "position": 5,
+    "cycles": 85,
+    "false_alarms": 1,
+    "relabelled": 0,
+    "false_alarms_relabelled": 0
+   },
+   {
+    "set": "test_seen",
+    "position": 6,
+    "cycles": 4,
+    "false_alarms": 0,
+    "relabelled": 0,
+    "false_alarms_relabelled": 0
+   },
+   {
+    "set": "test_unseen",
+    "position": 1,
+    "cycles": 32,
+    "false_alarms": 5,
+    "relabelled": 4,
+    "false_alarms_relabelled": 0
+   },
+   {
+    "set": "test_unseen",
+    "position": 2,
+    "cycles": 24,
+    "false_alarms": 4,
+    "relabelled": 0,
+    "false_alarms_relabelled": 0
+   },
+   {
+    "set": "test_unseen",
+    "position": 3,
+    "cycles": 24,
+    "false_alarms": 3,
+    "relabelled": 0,
+    "false_alarms_relabelled": 0
+   },
+   {
+    "set": "test_unseen",
+    "position": 4,
+    "cycles": 24,
+    "false_alarms": 4,
+    "relabelled": 0,
+    "false_alarms_relabelled": 0
+   },
+   {
+    "set": "test_unseen",
+    "position": 5,
+    "cycles": 15,
+    "false_alarms": 2,
+    "relabelled": 0,
+    "false_alarms_relabelled": 0
+   },
+   {
+    "set": "test_unseen",
+    "position": 6,
+    "cycles": 4,
+    "false_alarms": 4,
+    "relabelled": 0,
+    "false_alarms_relabelled": 0
+   }
+  ],
+  "period": [
+   {
+    "set": "test_seen",
+    "period": "historical",
+    "cycles": 72,
+    "recipes": 68,
+    "false_alarms": 0
+   },
+   {
+    "set": "test_seen",
+    "period": "live_pipeline",
+    "cycles": 3,
+    "recipes": 1,
+    "false_alarms": 3
+   },
+   {
+    "set": "test_seen",
+    "period": "prospective",
+    "cycles": 25,
+    "recipes": 18,
+    "false_alarms": 0
+   },
+   {
+    "set": "test_unseen",
+    "period": "historical",
+    "cycles": 92,
+    "recipes": 21,
+    "false_alarms": 9
+   },
+   {
+    "set": "test_unseen",
+    "period": "live_pipeline",
+    "cycles": 9,
+    "recipes": 1,
+    "false_alarms": 8
+   },
+   {
+    "set": "test_unseen",
+    "period": "prospective",
+    "cycles": 22,
+    "recipes": 7,
+    "false_alarms": 5
+   }
+  ],
+  "last_in_run": [
+   {
+    "set": "test_seen",
+    "last": false,
+    "cycles": 13,
+    "false_alarms": 2
+   },
+   {
+    "set": "test_seen",
+    "last": true,
+    "cycles": 87,
+    "false_alarms": 1
+   },
+   {
+    "set": "test_unseen",
+    "last": false,
+    "cycles": 91,
+    "false_alarms": 18
+   },
+   {
+    "set": "test_unseen",
+    "last": true,
+    "cycles": 32,
+    "false_alarms": 4
+   }
+  ],
+  "eta2_score_between_recipes": {
+   "test_seen": 0.9499253888967617,
+   "test_unseen": 0.5364300200954185,
+   "beide": 0.6119644194187135
+  },
+  "residual_iqr_median": {
+   "train": 1.0,
+   "validation": 0.736936625772844,
+   "test_seen_recipe": 0.7456184576990716,
+   "test_unseen_recipe": 0.9718910234615474
+  },
+  "residual_abs_median": {
+   "train": 0.5022294143799061,
+   "validation": 0.385969737217596,
+   "test_seen_recipe": 0.39191338724111335,
+   "test_unseen_recipe": 0.4913523913461537
+  }
+ }
+}

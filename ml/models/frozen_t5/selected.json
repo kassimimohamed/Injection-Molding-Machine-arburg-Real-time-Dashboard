@@ -1,0 +1,16 @@
+{
+ "variant": "A",
+ "family": "Autoencoder",
+ "params": "{\"hidden_layer_sizes\": [64, 16, 64], \"alpha\": 0.01}",
+ "q": 0.975,
+ "tau": [
+  0.7413806884848664
+ ],
+ "passed": 5,
+ "MCC": 0.44245384586553554,
+ "comparison": [
+  "A / LOF",
+  "B / T² + SPE"
+ ],
+ "rule": "erfüllte Kriterien K1–K6 absteigend, dann MCC absteigend (wie T3)"
+}

@@ -1,0 +1,10 @@
+# Modellumgebung des Modells T5 (Python 3.11); gleiche Stände im Bewertungsdienst (../api/requirements.txt)
+numpy==1.26.4
+pandas==2.1.4
+scipy==1.12.0
+scikit-learn==1.4.2
+joblib==1.5.3
+pyarrow==18.1.0
+matplotlib==3.8.4
+pyyaml==6.0.3
+shap==0.49.1

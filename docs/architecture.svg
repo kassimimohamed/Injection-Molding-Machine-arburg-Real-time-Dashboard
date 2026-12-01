@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="760" viewBox="0 0 1000 760" font-family="Segoe UI, Arial, sans-serif">
+  <style>
+    .layer { fill: #f4f5f6; stroke: #c9cdd1; }
+    .box { fill: #fff; stroke: #333; stroke-width: 1.6; }
+    .sub { fill: #fafafa; stroke: #666; }
+    .ln { font-size: 14px; font-weight: 600; fill: #333; }
+    .t { font-size: 16px; font-weight: 700; fill: #111; }
+    .s { font-size: 13px; fill: #333; }
+    .a { stroke: #222; stroke-width: 1.8; fill: none; marker-end: url(#arr); }
+    .al { font-size: 12.5px; fill: #333; }
+  </style>
+  <defs><marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#222"/></marker></defs>
+  <rect width="1000" height="760" fill="#fff"/>
+
+  <rect class="layer" x="20" y="15" width="960" height="95" rx="6"/>
+  <text class="ln" x="36" y="38">Maschine</text>
+  <rect class="box" x="330" y="30" width="340" height="66" rx="4"/>
+  <text class="t" x="500" y="56" text-anchor="middle">ARBURG ALLROUNDER 370 A</text>
+  <text class="s" x="500" y="78" text-anchor="middle">integrierter OPC-UA-Server</text>
+
+  <rect class="layer" x="20" y="125" width="960" height="105" rx="6"/>
+  <text class="ln" x="36" y="148">Erfassung (Edge)</text>
+  <rect class="box" x="230" y="140" width="540" height="78" rx="4"/>
+  <text class="t" x="500" y="164" text-anchor="middle">OPC-UA-Collector</text>
+  <text class="s" x="500" y="185" text-anchor="middle">Messkurven je Zyklus (10 Signale) · Prozess-, Energie- und Zustandswerte alle 25 ms</text>
+  <text class="s" x="500" y="204" text-anchor="middle">Meldungen und Alarme · Zyklusende → Meldung an den Bewertungsdienst</text>
+
+  <rect class="layer" x="20" y="245" width="960" height="105" rx="6"/>
+  <text class="ln" x="36" y="268">Datenhaltung</text>
+  <rect class="box" x="180" y="262" width="320" height="74" rx="4"/>
+  <text class="t" x="340" y="288" text-anchor="middle">InfluxDB</text>
+  <text class="s" x="340" y="310" text-anchor="middle">Zeitreihen der Maschine</text>
+  <rect class="box" x="550" y="262" width="360" height="74" rx="4"/>
+  <text class="t" x="730" y="288" text-anchor="middle">PostgreSQL</text>
+  <text class="s" x="730" y="310" text-anchor="middle">Bewertungen, Qualität, Wartung, Benutzer</text>
+
+  <rect class="layer" x="20" y="365" width="960" height="200" rx="6"/>
+  <text class="ln" x="36" y="388">Bewertungsdienst (FastAPI)</text>
+  <rect class="box" x="60" y="398" width="880" height="152" rx="4"/>
+  <rect class="sub" x="80" y="412" width="270" height="124"/>
+  <text class="t" x="215" y="436" text-anchor="middle">Anomalieerkennung</text>
+  <text class="s" x="215" y="458" text-anchor="middle">Phasenprüfung → Merkmale</text>
+  <text class="s" x="215" y="477" text-anchor="middle">→ Rezepturbereinigung</text>
+  <text class="s" x="215" y="496" text-anchor="middle">→ Autoencoder → Anomaliewert</text>
+  <text class="s" x="215" y="517" text-anchor="middle">Erklärung mit SHAP</text>
+  <rect class="sub" x="365" y="412" width="270" height="124"/>
+  <text class="t" x="500" y="436" text-anchor="middle">Qualität und Kennzahlen</text>
+  <text class="s" x="500" y="458" text-anchor="middle">Qualitätsprognose je Zyklus</text>
+  <text class="s" x="500" y="477" text-anchor="middle">Verfügbarkeit, Auslastung, OEE</text>
+  <text class="s" x="500" y="496" text-anchor="middle">Energie und Kosten</text>
+  <text class="s" x="500" y="517" text-anchor="middle">Stillstände</text>
+  <rect class="sub" x="650" y="412" width="270" height="124"/>
+  <text class="t" x="785" y="436" text-anchor="middle">Betrieb</text>
+  <text class="s" x="785" y="458" text-anchor="middle">Wartungsplanung, Meldungen</text>
+  <text class="s" x="785" y="477" text-anchor="middle">Maschinenassistent</text>
+  <text class="s" x="785" y="496" text-anchor="middle">Datenexport</text>
+  <text class="s" x="785" y="517" text-anchor="middle">Anmeldung und Rechte</text>
+
+  <rect class="layer" x="20" y="580" width="960" height="165" rx="6"/>
+  <text class="ln" x="36" y="603">Dashboard (React, nginx)</text>
+  <rect class="box" x="60" y="614" width="880" height="116" rx="4"/>
+  <text class="s" x="500" y="645" text-anchor="middle">Maschinenzustand · Diagnose · Produktqualität · Produktionskennzahlen</text>
+  <text class="s" x="500" y="668" text-anchor="middle">Vorbeugende Wartung · Energie · Meldungen und Alarme · Administration · Datenexport</text>
+  <text class="s" x="500" y="691" text-anchor="middle">Maschinenassistent · Benachrichtigungen</text>
+  <text class="s" x="500" y="714" text-anchor="middle" fill="#666">Aktualisierung alle 10 s, im Browser über das lokale Netz erreichbar</text>
+
+  <path class="a" d="M500,96 V138"/><text class="al" x="508" y="122">OPC UA</text>
+  <path class="a" d="M330,218 V260"/><text class="al" x="338" y="245">Schreiben</text>
+  <path class="a" d="M770,180 H960 V470 H942"/><text class="al" x="852" y="173">Zyklus abgeschlossen</text>
+  <path class="a" d="M270,336 V396"/><text class="al" x="278" y="358">Lesen</text>
+  <path class="a" d="M690,398 V338"/><path class="a" d="M770,338 V396"/><text class="al" x="580" y="358">Schreiben / Lesen</text>
+  <path class="a" d="M440,612 V552"/><path class="a" d="M560,552 V612"/><text class="al" x="572" y="586">JSON</text><text class="al" x="380" y="586">Anfrage</text>
+</svg>

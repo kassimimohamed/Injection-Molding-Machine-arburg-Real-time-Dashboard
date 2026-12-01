@@ -1,0 +1,40 @@
+# Zugangsdaten
+.env
+*.env
+!.env.example
+
+# Maschinendaten und Daten je Zyklus (Beschreibung in ml/data/README.md)
+ml/data/*
+!ml/data/README.md
+*.parquet
+*.npz
+ml/models/frozen_t5/validation_rows.csv
+ml/kedro_pdm/data/
+ml/kedro_pdm/build/
+ml/kedro_pdm/.viz/
+replay/
+api/final_model_candidate15/artifacts/
+
+# Python, Node, Build
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Systemdateien
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Demo: synthetische Daten und das darauf trainierte Demomodell werden veröffentlicht
+!demo/data/derived/dataset_t5.parquet
+!demo/models/frozen_t5/*.parquet
+!demo/models/frozen_t5/*.npz
+!demo/models/frozen_t5/validation_rows.csv
+demo/kedro_data/
+
+# Externes Qualitätsmodell (Fremd-Repository ohne Lizenz): nur lokal ablegen, nicht veröffentlichen
+api/final_model_candidate15/frozen_artifacts/product_quality_model.joblib

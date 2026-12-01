@@ -1,0 +1,189 @@
+# Datenkatalog: jede Ein- und Ausgabe der Pipelines mit Ort und Format (Ebenen nach der Kedro-Konvention).
+# Pfade relativ zu ml/kedro_pdm. Nicht aufgeführte Zwischenergebnisse bleiben im Speicher.
+
+_parquet: &parquet
+  type: pandas.ParquetDataset
+  save_args: {index: true}
+_csv: &csv
+  type: pandas.CSVDataset
+  load_args: {encoding: utf-8-sig}
+  save_args: {index: false, encoding: utf-8-sig}
+_pickle: &pickle
+  type: pickle.PickleDataset
+  backend: joblib
+_json: &json
+  type: json.JSONDataset
+  save_args: {indent: 1, ensure_ascii: false}
+
+# ---------------------------------------------------------------- 01 Rohdaten und Konfiguration (nur lesen)
+pdm_config:
+  type: kedro_pdm.datasets.PdmConfigDataset
+  filepath: ../config.yaml
+dataset_t4:                 # Messgrafik-Aufzeichnungen aller Zyklen (Labels nach Korrektur, Originalfenster)
+  <<: *parquet
+  filepath: ../data/derived/dataset_t4.parquet
+t3_raw_cycles:              # T3-Rohdaten mit den 16 Zyklen „Düse verstopft“ (Kriterium K8)
+  <<: *parquet
+  filepath: ../data/raw/final_anomaly_raw_cycles_all.parquet
+
+# ---------------------------------------------------------------- 02 Zwischenergebnisse
+dataset_t5:
+  type: pandas.ParquetDataset
+  filepath: data/02_intermediate/dataset_t5.parquet
+  save_args: {index: false}
+window_fix_log:
+  <<: *csv
+  filepath: data/02_intermediate/window_fix_log.csv
+window_fix_checks:
+  <<: *json
+  filepath: data/08_reporting/window_fix_checks.json
+
+# ---------------------------------------------------------------- 03 Primärdaten
+cycle_split:
+  <<: *pickle
+  filepath: data/03_primary/cycle_split.pkl
+split_summary:
+  <<: *csv
+  filepath: data/08_reporting/split_summary.csv
+
+# ---------------------------------------------------------------- 04 Merkmale
+features_train_validation:
+  <<: *parquet
+  filepath: data/04_feature/features_train_validation.parquet
+setpoints_train_validation:
+  <<: *parquet
+  filepath: data/04_feature/setpoints_train_validation.parquet
+feature_manifest:
+  <<: *pickle
+  filepath: data/04_feature/feature_manifest.pkl
+selected_features:
+  <<: *json
+  filepath: data/04_feature/selected_features.json
+filter_removed:
+  <<: *csv
+  filepath: data/08_reporting/filter_removed.csv
+validation_rows:
+  <<: *csv
+  filepath: data/04_feature/validation_rows.csv
+validation_features:
+  <<: *parquet
+  filepath: data/04_feature/validation_features.parquet
+validation_setpoints:
+  <<: *parquet
+  filepath: data/04_feature/validation_setpoints.parquet
+
+# ---------------------------------------------------------------- 05 Modelleingang
+residuals_training:
+  type: pandas.ParquetDataset
+  filepath: data/05_model_input/residuals_training.parquet
+  save_args: {index: false}
+residual_duplicates:
+  <<: *csv
+  filepath: data/08_reporting/residual_duplicates.csv
+residualization_facts:
+  <<: *json
+  filepath: data/08_reporting/residualization_facts.json
+regressor_ranking:
+  <<: *csv
+  filepath: data/08_reporting/regressor_ranking.csv
+preparation_facts:
+  <<: *json
+  filepath: data/08_reporting/preparation_facts.json
+
+# ---------------------------------------------------------------- 06 Modelle
+scaler:
+  <<: *pickle
+  filepath: data/06_models/work/scaler.joblib
+compressors:
+  <<: *pickle
+  filepath: data/06_models/work/compressors.joblib
+recipe_regressor:
+  <<: *pickle
+  filepath: data/06_models/work/recipe_regressor.joblib
+pca:
+  <<: *pickle
+  filepath: data/06_models/work/pca.joblib
+c_variant_log_t2_spe_stats:
+  <<: *pickle
+  filepath: data/06_models/work/c_variant_log_t2_spe_stats.joblib
+frozen_model:               # eingefrorenes Modell im Format von models/frozen_t5 (Hash-Liste frozen_objects.csv)
+  type: kedro_pdm.datasets.FrozenModelDataset
+  filepath: data/06_models/frozen_t5
+freeze_checks:
+  <<: *json
+  filepath: data/08_reporting/freeze_checks.json
+
+# ---------------------------------------------------------------- 07 Modellausgaben
+search_grid_results:
+  <<: *csv
+  filepath: data/07_model_output/search_grid_results.csv
+search_configurations:
+  <<: *csv
+  filepath: data/07_model_output/search_configurations.csv
+validation_scores:
+  <<: *pickle
+  filepath: data/07_model_output/validation_scores.pkl
+validation_core_criteria:
+  <<: *csv
+  filepath: data/07_model_output/validation_core_criteria.csv
+selected_configuration:
+  <<: *json
+  filepath: data/07_model_output/selected_configuration.json
+test_rows_scored:
+  <<: *csv
+  filepath: data/07_model_output/test_rows_scored.csv
+detection_per_level:
+  <<: *csv
+  filepath: data/08_reporting/detection_per_level.csv
+inference_residuals:
+  <<: *parquet
+  filepath: data/07_model_output/inference_residuals.parquet
+inference_results:
+  <<: *csv
+  filepath: data/07_model_output/inference_results.csv
+phase_status:
+  <<: *pickle
+  filepath: data/07_model_output/phase_status.pkl
+shap_values:
+  <<: *parquet
+  filepath: data/07_model_output/shap_values.parquet
+
+# ---------------------------------------------------------------- 08 Berichte
+test_results:
+  <<: *json
+  filepath: data/08_reporting/test_results.json
+test_criteria:
+  <<: *json
+  filepath: data/08_reporting/test_criteria.json
+verification_report:
+  <<: *json
+  filepath: data/08_reporting/verification_report.json
+inference_check:
+  <<: *json
+  filepath: data/08_reporting/inference_check.json
+shap_run_info:
+  <<: *json
+  filepath: data/08_reporting/shap_run_info.json
+shap_by_signal:
+  <<: *csv
+  filepath: data/08_reporting/shap_by_signal.csv
+shap_by_subsystem:
+  <<: *csv
+  filepath: data/08_reporting/shap_by_subsystem.csv
+
+# ---------------------------------------------------------------- Referenz: dokumentierter Modelllauf T5 (nur lesen)
+ref_dataset_t5:
+  type: pandas.ParquetDataset
+  filepath: ../data/derived/dataset_t5.parquet
+ref_split:
+  <<: *csv
+  filepath: ../results/t5/split_t5.csv
+ref_frozen_model:
+  type: kedro_pdm.datasets.FrozenModelDataset
+  filepath: ../models/frozen_t5
+ref_test_rows:
+  <<: *csv
+  filepath: ../results/t5/step6/test_rows_scored.csv
+ref_test_results:
+  type: json.JSONDataset
+  filepath: ../results/t5/step6/test_results.json

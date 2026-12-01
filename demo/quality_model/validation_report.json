@@ -1,0 +1,45 @@
+{
+ "schema_version": 1,
+ "generated_at": "2026-11-24T16:32:49.768778+00:00",
+ "model_version": "demo_quality_v1",
+ "status": "DEMO",
+ "selected_model": "hist_gradient_boosting",
+ "decision_threshold": 0.5,
+ "development_cycles": 1080,
+ "recipe_groups": 90,
+ "metrics": {
+  "cycles": 1080,
+  "balanced_accuracy": 0.8093196929365358,
+  "recall_bad": 0.6796657381615598,
+  "specificity_good": 0.9389736477115118,
+  "balanced_accuracy_recipe_bootstrap_ci95": [
+   0.7556299719428909,
+   0.8584874418641701
+  ],
+  "brier_score": 0.12336181227609191
+ },
+ "gates": [
+  {
+   "name": "Gruppierte Validierung",
+   "status": "PASS",
+   "criterion": "5-fach, ganze Rezepturen getrennt",
+   "evidence": {
+    "folds": 5
+   }
+  },
+  {
+   "name": "Modellauswahl",
+   "status": "PASS",
+   "criterion": "Höchste Balanced Accuracy der gruppierten Validierung",
+   "evidence": {
+    "extra_trees_leaf3": 0.719,
+    "random_forest_leaf3": 0.714,
+    "hist_gradient_boosting": 0.809
+   }
+  }
+ ],
+ "limitations": [
+  "Demo: synthetische Zyklen und simulierte Prüfergebnisse (Regel in demo/synthetic_machine.py).",
+  "Die Kennzahlen sagen nichts über die Qualitätsprognose an einer realen Maschine aus."
+ ]
+}

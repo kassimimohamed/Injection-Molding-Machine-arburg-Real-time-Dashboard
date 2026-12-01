@@ -1,0 +1,50 @@
+import {useEffect,useMemo,useState} from "react";
+import type {ReactElement} from "react";
+import {Activity,Euro,RefreshCw,Save,Zap} from "lucide-react";
+import {Area,Bar,BarChart,CartesianGrid,ComposedChart,Legend,Line,LineChart,ResponsiveContainer,Tooltip,XAxis,YAxis} from "recharts";
+import {fetchEnergyOverview,fetchEnergySettings,saveEnergySettings} from "./api";
+import type {EnergyOverview} from "./api";
+import type {Machine} from "./types";
+
+type Range="today"|"24h"|"7d"|"30d"|"custom";
+const localInput=(date:Date)=>new Date(date.getTime()-date.getTimezoneOffset()*60000).toISOString().slice(0,16);
+const period=(range:Range)=>{const end=new Date();const start=new Date(end);if(range==="today")start.setHours(0,0,0,0);else if(range==="24h")start.setHours(start.getHours()-24);else if(range==="7d")start.setDate(start.getDate()-7);else start.setDate(start.getDate()-30);return {start:localInput(start),end:localInput(end)}};
+const number=(value:number|null,digits=2)=>value==null||!Number.isFinite(value)?"N/A":value.toLocaleString("de-DE",{minimumFractionDigits:digits,maximumFractionDigits:digits});
+const timeLabel=(value:string)=>new Date(value).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
+
+export function EnergyTab({machine}:{machine:Machine}){
+ const initial=period("24h");const [range,setRange]=useState<Range>("24h"),[start,setStart]=useState(initial.start),[end,setEnd]=useState(initial.end);
+ const [data,setData]=useState<EnergyOverview|null>(null),[price,setPrice]=useState(""),[busy,setBusy]=useState(false),[error,setError]=useState("");
+ const setPreset=(next:Range)=>{setRange(next);if(next!=="custom"){const value=period(next);setStart(value.start);setEnd(value.end)}};
+ const load=async()=>{setBusy(true);setError("");try{const result=await fetchEnergyOverview(machine.machine_id,new Date(start).toISOString(),new Date(end).toISOString());setData(result);if(result.price_eur_per_kwh!=null)setPrice(String(result.price_eur_per_kwh))}catch(e){setError(e instanceof Error?e.message:"Energiedaten sind nicht verfügbar.")}finally{setBusy(false)}};
+ useEffect(()=>{fetchEnergySettings(machine.machine_id).then(x=>setPrice(x.price_eur_per_kwh==null?"":String(x.price_eur_per_kwh))).catch(()=>undefined)},[machine.machine_id]);
+ useEffect(()=>{void load()},[machine.machine_id,start,end]);
+ const savePrice=async()=>{const parsed=Number(price.replace(",","."));if(!Number.isFinite(parsed)||parsed<0){setError("Bitte einen gültigen Energiepreis eingeben.");return}setBusy(true);setError("");try{const saved=await saveEnergySettings(machine.machine_id,parsed);setPrice(String(saved.price_eur_per_kwh));setData(current=>current?{...current,price_eur_per_kwh:parsed,selected_cost_eur:current.selected_energy_kwh==null?null:current.selected_energy_kwh*parsed,cost_per_cycle_eur:current.energy_per_cycle_kwh==null?null:current.energy_per_cycle_kwh*parsed,energy_buckets:current.energy_buckets.map(bucket=>({...bucket,cost_eur:bucket.energy_kwh*parsed}))}:current)}catch(e){setError(e instanceof Error?e.message:"Energiepreis konnte nicht gespeichert werden.")}finally{setBusy(false)}};
+ const trend=useMemo(()=>data?.trend.map(row=>({...row,label:timeLabel(row.time),power_kw:row.netzleistung_istwert==null?null:Math.max(0,row.netzleistung_istwert),mode:row.production_fraction}))??[],[data]);
+ const split=[{name:"Produktion",energy:data?.production_energy_kwh??0},{name:"Leerlauf",energy:data?.idle_energy_kwh??0}];
+ const cards=[
+  ["Aktuelle Leistung",data?.current_power_stale?"N/A":`${number(data?.current_power_kw??null)} kW`,data?.current_power_stale?"Messwert veraltet":"Letzter verfügbarer Messwert"],
+  ["Energie heute",`${number(data?.energy_today_kwh??null)} kWh`,"Kalendertag"],["Energie diese Woche",`${number(data?.energy_week_kwh??null)} kWh`,"Seit Montag"],["Energie diesen Monat",`${number(data?.energy_month_kwh??null)} kWh`,"Seit Monatsbeginn"],
+  ["Mittlere Betriebsleistung",`${number(data?.average_operating_power_kw??null)} kW`,"Aus Produktionszuständen"],["Spitzenleistung",`${number(data?.peak_power_kw??null)} kW`,"Ausgewählter Zeitraum"],["Energie je Zyklus",`${number(data?.energy_per_cycle_kwh??null,3)} kWh/Zyklus`,`${data?.cycle_count??0} verfügbare Zyklen`],
+  ["Leerlaufenergie",`${number(data?.idle_energy_percent??null,1)} %`,"Betriebsart = 1"],["Energiekosten",`${number(data?.selected_cost_eur??null)} €`,"Ausgewählter Zeitraum"]
+ ];
+ return <section className="energy-page">
+  <header className="energy-header"><div><span className="eyebrow">Elektrische Energie</span><h2>Energiemonitoring</h2><p>Verbrauch, Leistung und Energieeffizienz aus realen InfluxDB-Messwerten.</p></div><button title="Aktualisieren" onClick={()=>void load()} disabled={busy}><RefreshCw size={18}/></button></header>
+  <div className="energy-toolbar"><div className="energy-ranges">{(["today","24h","7d","30d","custom"] as Range[]).map(item=><button key={item} className={range===item?"active":""} onClick={()=>setPreset(item)}>{item==="today"?"Heute":item==="custom"?"Benutzerdefiniert":item}</button>)}</div><div className="energy-dates"><label>Von<input type="datetime-local" value={start} onChange={e=>{setRange("custom");setStart(e.target.value)}}/></label><label>Bis<input type="datetime-local" value={end} onChange={e=>{setRange("custom");setEnd(e.target.value)}}/></label></div><div className="energy-price"><label><Euro size={17}/> Energiepreis [€/kWh]<input inputMode="decimal" placeholder="Preis eingeben" value={price} onChange={e=>setPrice(e.target.value)}/></label><button onClick={()=>void savePrice()} disabled={busy}><Save size={16}/>Speichern</button></div></div>
+  {error&&<div className="error-strip">{error}</div>}
+  <div className="energy-cards">{cards.map(([title,value,detail])=><article key={title}><span>{title}</span><strong>{value}</strong><small>{detail}</small></article>)}</div>
+  <section className="energy-efficiency"><div><Zap size={22}/><div><span>Energieeffizienz</span><strong>{number(data?.energy_per_cycle_kwh??null,3)} kWh/Zyklus</strong></div></div><div><span>Historischer Basiswert</span><strong>{number(data?.baseline_energy_per_cycle_kwh??null,3)} kWh/Zyklus</strong></div><div><span>Abweichung vom Basiswert</span><strong>{data?.baseline_difference_percent==null?"N/A":`${data.baseline_difference_percent>=0?"+":""}${number(data.baseline_difference_percent,1)} %`}</strong></div><div><span>Kosten je Zyklus</span><strong>{data?.cost_per_cycle_eur==null?"N/A":`${number(data.cost_per_cycle_eur,3)} €`}</strong></div><p>Eigenständige Energiekennzahl; keine Candidate15-Anomaliebewertung.</p></section>
+  <div className="energy-charts">
+   <EnergyChart title="Leistung über der Zeit" unit="kW"><LineChart data={trend}><CartesianGrid strokeDasharray="3 3"/><XAxis dataKey="label" minTickGap={45}/><YAxis unit=" kW"/><Tooltip/><Line type="monotone" dataKey="power_kw" name="Netzleistung [kW]" stroke="#176b87" dot={false}/></LineChart></EnergyChart>
+   <EnergyChart title="Kumulierte Energie" unit="kWh"><LineChart data={trend}><CartesianGrid strokeDasharray="3 3"/><XAxis dataKey="label" minTickGap={45}/><YAxis unit=" kWh"/><Tooltip/><Line type="monotone" dataKey="cumulative_energy_kwh" name="Energie [kWh]" stroke="#477a3d" dot={false}/></LineChart></EnergyChart>
+   <EnergyChart title="Netzspannung und Effektivstrom" unit="V / A"><LineChart data={trend}><CartesianGrid strokeDasharray="3 3"/><XAxis dataKey="label" minTickGap={45}/><YAxis yAxisId="v" unit=" V"/><YAxis yAxisId="a" orientation="right" unit=" A"/><Tooltip/><Legend/><Line yAxisId="v" type="monotone" dataKey="netzspannung_istwert" name="Netzspannung [V]" stroke="#4f6f8f" dot={false}/><Line yAxisId="a" type="monotone" dataKey="effektivstrom_netz_istwert" name="Effektivstrom [A]" stroke="#b75d35" dot={false}/></LineChart></EnergyChart>
+   <EnergyChart title="Zwischenkreisspannung" unit="V"><LineChart data={trend}><CartesianGrid strokeDasharray="3 3"/><XAxis dataKey="label" minTickGap={45}/><YAxis unit=" V"/><Tooltip/><Line type="monotone" dataKey="zwischenkreisspannung_istwert" name="Zwischenkreisspannung [V]" stroke="#76558c" dot={false}/></LineChart></EnergyChart>
+   <EnergyChart title="Energie nach Zeitabschnitt" unit="kWh / €"><ComposedChart data={data?.energy_buckets??[]}><CartesianGrid strokeDasharray="3 3"/><XAxis dataKey="time" tickFormatter={timeLabel} minTickGap={35}/><YAxis yAxisId="e" unit=" kWh"/><YAxis yAxisId="c" orientation="right" unit=" €"/><Tooltip labelFormatter={value=>timeLabel(String(value))}/><Legend/><Bar yAxisId="e" dataKey="energy_kwh" name="Energie [kWh]" fill="#28758a"/><Line yAxisId="c" dataKey="cost_eur" name="Kosten [€]" stroke="#b14d3b"/></ComposedChart></EnergyChart>
+   <EnergyChart title="Leistung und Maschinenzustand" unit="kW / Zustand"><ComposedChart data={trend}><CartesianGrid strokeDasharray="3 3"/><XAxis dataKey="label" minTickGap={45}/><YAxis yAxisId="p" unit=" kW"/><YAxis yAxisId="m" orientation="right" domain={[0,1]} ticks={[0,1]}/><Tooltip/><Legend/><Area yAxisId="m" type="stepAfter" dataKey="mode" name="Produktionsanteil [0/1]" fill="#dcebdc" stroke="#568052"/><Line yAxisId="p" type="monotone" dataKey="power_kw" name="Netzleistung [kW]" stroke="#176b87" dot={false}/></ComposedChart></EnergyChart>
+   <EnergyChart title="Produktions- und Leerlaufenergie" unit="kWh"><BarChart data={split}><CartesianGrid strokeDasharray="3 3"/><XAxis dataKey="name"/><YAxis unit=" kWh"/><Tooltip/><Bar dataKey="energy" name="Energie [kWh]" fill="#56743a"/></BarChart></EnergyChart>
+  </div>
+  <footer className="energy-method"><Activity size={17}/><span>Energie wird aus `netzleistung_istwert` integriert. `energiebedarf` ist im vorhandenen Datenbestand konstant 0 und wird nicht als Zähler verwendet.</span></footer>
+ </section>
+}
+
+function EnergyChart({title,unit,children}:{title:string;unit:string;children:ReactElement}){return <article><header><h3>{title}</h3><span>{unit}</span></header><ResponsiveContainer width="100%" height={280}>{children}</ResponsiveContainer></article>}

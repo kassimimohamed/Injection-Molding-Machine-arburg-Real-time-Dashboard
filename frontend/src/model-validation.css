@@ -1,0 +1,26 @@
+.model-validation { margin: 16px 0; padding: 20px; border: 1px solid #d7e1e7; border-radius: 14px; background: #fff; color: #173242; }
+.model-validation header { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; }
+.model-validation h3 { margin: 0 0 6px; font-size: 17px; }
+.model-validation p, .model-validation small { color: #536975; font-size: 13px; line-height: 1.6; }
+.model-validation p { margin: 6px 0 12px; }
+.validation-state { padding: 6px 10px; background: #fff3d5; color: #805613; border-radius: 8px; font-size: 12px; font-weight: 600; }
+.validation-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 16px 0; }
+.validation-metrics div { display: flex; flex-direction: column; gap: 5px; padding: 12px; background: #f4f8fa; border-radius: 8px; }
+.validation-metrics span { font-size: 12px; color: #536975; }
+.validation-metrics strong { font-size: 21px; }
+.model-validation details { margin: 12px 0; font-size: 13px; }
+.model-validation summary { cursor: pointer; font-weight: 600; padding: 5px 0; }
+.validation-scroll { overflow-x: auto; }
+.model-validation table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.model-validation th, .model-validation td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #e5ecef; vertical-align: top; }
+.model-validation th { color: #536975; background: #f4f8fa; }
+.gate-state { font-weight: 600; white-space: nowrap; color: #805613; }
+.gate-state.pass { color: #217445; }
+.gate-state.fail { color: #af3434; }
+.gate-grid { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px 0; }
+.gate-pill { display: inline-flex; align-items: center; min-height: 30px; padding: 5px 9px; border-radius: 7px; border: 1px solid #d7e1e7; background: #f4f8fa; color: #536975; font-size: 12px; }
+.gate-pill.pass { border-color: #bedfca; background: #edf8f1; color: #217445; }
+.candidate15-recovery { border-color: #b8d4e3; }
+.model-validation li { margin: 8px 0; line-height: 1.5; }
+@media (max-width: 850px) { .validation-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } .model-validation header { flex-wrap: wrap; } }
+@media (max-width: 450px) { .validation-metrics { grid-template-columns: 1fr; } }

@@ -1,0 +1,36 @@
+{
+ "rule": "Score > τ (T² + SPE: eine der beiden Kennzahlen über ihrem Grenzwert); τ = Quantil q der normalen Validierungsscores",
+ "main_configuration": "A / Autoencoder",
+ "configurations": {
+  "A / Autoencoder": {
+   "file": "model_A_Autoencoder.joblib",
+   "q": 0.975,
+   "threshold": [
+    0.7413806884848664
+   ],
+   "rank": 1
+  },
+  "A / LOF": {
+   "file": "model_A_LOF.joblib",
+   "q": 0.98,
+   "threshold": [
+    1.4357148710742687
+   ],
+   "rank": 2
+  },
+  "B / T² + SPE": {
+   "file": "model_B_T2_plus_SPE.joblib",
+   "q": 0.985,
+   "threshold": [
+    88.5195510872619,
+    11.368425102359748
+   ],
+   "rank": 3
+  }
+ },
+ "validation_reproduction_max_abs_diff": {
+  "A / Autoencoder": 0.0,
+  "A / LOF": 0.0,
+  "B / T² + SPE": 0.0
+ }
+}

@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kedro_pdm"
+version = "1.0.0"
+description = "Kedro-Pipeline des PdM-Projekts (ARBURG ALLROUNDER 370 A, Modell T5)"
+requires-python = ">=3.11"
+dependencies = ["kedro==1.0.0"]
+
+[tool.kedro]
+package_name = "kedro_pdm"
+project_name = "kedro_pdm"
+kedro_init_version = "1.0.0"
+source_dir = "src"
+
+[tool.setuptools.packages.find]
+where = ["src"]

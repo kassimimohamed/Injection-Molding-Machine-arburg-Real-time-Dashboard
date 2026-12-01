@@ -1,0 +1,44 @@
+# Demo mit synthetischen Daten (keine Maschinendaten): Simulator statt Maschine, Demomodell statt Modell T5.
+# Start: docker compose -f compose.yaml -f compose.demo.yaml up -d --build
+x-demo-project: &demo-project
+  # Projektordner des Demomodells: gleiche Bibliothek (ml/src), Konfiguration, Daten und Modell aus demo/
+  - ./ml/src:/project/src:ro
+  - ./demo/config.yaml:/project/config.yaml:ro
+  - ./demo/data:/project/data:ro
+  - ./demo/models:/project/models:ro
+  # Demo-Qualitätsmodell und sein Validierungsbericht (synthetische Daten, simulierte Prüfergebnisse)
+  - ./demo/models/product_quality_model.joblib:/app/final_model_candidate15/frozen_artifacts/product_quality_model.joblib:ro
+  - ./demo/quality_model:/app/quality_model:ro
+
+services:
+  api:
+    environment:
+      PDM_DEMO: "1"
+    volumes: *demo-project
+
+  backfill:
+    environment:
+      PDM_DEMO: "1"
+    volumes: *demo-project
+
+  # Synthetische Maschine: schreibt laufend Zyklen wie der Collector und meldet sie an den Bewertungsdienst
+  simulator:
+    image: arburg-pdm-collector:1.0
+    build: ./collector
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      TZ: Europe/Berlin
+      PYTHONPATH: /demo
+      PDM_PROCESS_URL: http://api:8000/api/cycles/process
+      PDM_API_KEY: ${PDM_API_KEY:-}
+      INFLUXDB_URL: http://influxdb:8086
+      INFLUXDB_ORG: ${INFLUXDB_ORG:-pdm}
+      INFLUXDB_BUCKET_EXPERT: ${INFLUXDB_BUCKET:-arburg_expert}
+      INFLUXDB_MEASUREMENT: arburg_machine_data
+      INFLUXDB_TOKEN: ${INFLUXDB_TOKEN}
+    volumes:
+      - ./demo:/demo:ro
+    entrypoint: ["python", "-m", "opcua_acquisition.simulator"]

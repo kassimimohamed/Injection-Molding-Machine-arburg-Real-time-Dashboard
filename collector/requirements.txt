@@ -1,0 +1,7 @@
+influxdb-client==1.50.0
+opcua==0.98.13
+requests==2.32.5
+cryptography==46.0.3
+# nur für Wiedergabe (replay.py) und Demo-Simulator (simulator.py)
+pandas==2.1.4
+pyarrow==18.1.0

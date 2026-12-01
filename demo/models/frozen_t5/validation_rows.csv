@@ -1,0 +1,676 @@
+﻿cycle_key,recipe_id,deviation
+historical:4,59,keine
+historical:11,79,keine
+historical:17,4,keine
+historical:28,83,keine
+historical:34,58,keine
+historical:40,32,keine
+historical:52,16,keine
+historical:58,21,keine
+historical:65,72,keine
+historical:71,33,keine
+historical:77,25,keine
+historical:82,27,keine
+historical:88,90,keine
+historical:100,12,keine
+historical:106,6,keine
+historical:112,23,keine
+historical:123,7,keine
+historical:128,46,keine
+historical:134,61,keine
+historical:146,82,keine
+historical:152,5,keine
+historical:158,45,keine
+historical:165,74,keine
+historical:171,41,keine
+historical:178,30,keine
+historical:191,89,keine
+historical:197,40,keine
+historical:202,18,keine
+historical:213,28,keine
+historical:220,76,keine
+historical:226,77,keine
+historical:237,57,keine
+historical:243,63,keine
+historical:248,24,keine
+historical:253,75,keine
+historical:258,34,keine
+historical:264,88,keine
+historical:271,29,keine
+historical:282,52,keine
+historical:287,15,keine
+historical:292,20,keine
+historical:298,69,keine
+historical:304,9,keine
+historical:309,60,keine
+historical:315,64,keine
+historical:329,55,keine
+historical:335,22,keine
+historical:341,14,keine
+historical:348,43,keine
+historical:355,70,keine
+historical:361,80,keine
+historical:366,50,keine
+prospective:371,47,keine
+prospective:377,81,keine
+prospective:382,2,keine
+prospective:392,13,keine
+prospective:397,37,keine
+prospective:407,48,keine
+prospective:412,51,keine
+prospective:417,36,keine
+prospective:422,62,keine
+prospective:429,67,keine
+prospective:435,87,keine
+prospective:445,65,keine
+prospective:451,53,keine
+prospective:457,39,keine
+prospective:468,78,keine
+prospective:473,73,keine
+prospective:483,49,keine
+prospective:488,86,keine
+prospective:493,10,keine
+prospective:498,35,keine
+prospective:504,84,keine
+prospective:509,11,keine
+prospective:515,68,keine
+historical:4__dev0,59,Einspritzdruck +5 %
+historical:11__dev0,79,Einspritzdruck +5 %
+historical:17__dev0,4,Einspritzdruck +5 %
+historical:28__dev0,83,Einspritzdruck +5 %
+historical:34__dev0,58,Einspritzdruck +5 %
+historical:40__dev0,32,Einspritzdruck +5 %
+historical:52__dev0,16,Einspritzdruck +5 %
+historical:58__dev0,21,Einspritzdruck +5 %
+historical:65__dev0,72,Einspritzdruck +5 %
+historical:71__dev0,33,Einspritzdruck +5 %
+historical:77__dev0,25,Einspritzdruck +5 %
+historical:82__dev0,27,Einspritzdruck +5 %
+historical:88__dev0,90,Einspritzdruck +5 %
+historical:100__dev0,12,Einspritzdruck +5 %
+historical:106__dev0,6,Einspritzdruck +5 %
+historical:112__dev0,23,Einspritzdruck +5 %
+historical:123__dev0,7,Einspritzdruck +5 %
+historical:128__dev0,46,Einspritzdruck +5 %
+historical:134__dev0,61,Einspritzdruck +5 %
+historical:146__dev0,82,Einspritzdruck +5 %
+historical:152__dev0,5,Einspritzdruck +5 %
+historical:158__dev0,45,Einspritzdruck +5 %
+historical:165__dev0,74,Einspritzdruck +5 %
+historical:171__dev0,41,Einspritzdruck +5 %
+historical:178__dev0,30,Einspritzdruck +5 %
+historical:191__dev0,89,Einspritzdruck +5 %
+historical:197__dev0,40,Einspritzdruck +5 %
+historical:202__dev0,18,Einspritzdruck +5 %
+historical:213__dev0,28,Einspritzdruck +5 %
+historical:220__dev0,76,Einspritzdruck +5 %
+historical:226__dev0,77,Einspritzdruck +5 %
+historical:237__dev0,57,Einspritzdruck +5 %
+historical:243__dev0,63,Einspritzdruck +5 %
+historical:248__dev0,24,Einspritzdruck +5 %
+historical:253__dev0,75,Einspritzdruck +5 %
+historical:258__dev0,34,Einspritzdruck +5 %
+historical:264__dev0,88,Einspritzdruck +5 %
+historical:271__dev0,29,Einspritzdruck +5 %
+historical:282__dev0,52,Einspritzdruck +5 %
+historical:287__dev0,15,Einspritzdruck +5 %
+historical:292__dev0,20,Einspritzdruck +5 %
+historical:298__dev0,69,Einspritzdruck +5 %
+historical:304__dev0,9,Einspritzdruck +5 %
+historical:309__dev0,60,Einspritzdruck +5 %
+historical:315__dev0,64,Einspritzdruck +5 %
+historical:329__dev0,55,Einspritzdruck +5 %
+historical:335__dev0,22,Einspritzdruck +5 %
+historical:341__dev0,14,Einspritzdruck +5 %
+historical:348__dev0,43,Einspritzdruck +5 %
+historical:355__dev0,70,Einspritzdruck +5 %
+historical:361__dev0,80,Einspritzdruck +5 %
+historical:366__dev0,50,Einspritzdruck +5 %
+prospective:371__dev0,47,Einspritzdruck +5 %
+prospective:377__dev0,81,Einspritzdruck +5 %
+prospective:382__dev0,2,Einspritzdruck +5 %
+prospective:392__dev0,13,Einspritzdruck +5 %
+prospective:397__dev0,37,Einspritzdruck +5 %
+prospective:407__dev0,48,Einspritzdruck +5 %
+prospective:412__dev0,51,Einspritzdruck +5 %
+prospective:417__dev0,36,Einspritzdruck +5 %
+prospective:422__dev0,62,Einspritzdruck +5 %
+prospective:429__dev0,67,Einspritzdruck +5 %
+prospective:435__dev0,87,Einspritzdruck +5 %
+prospective:445__dev0,65,Einspritzdruck +5 %
+prospective:451__dev0,53,Einspritzdruck +5 %
+prospective:457__dev0,39,Einspritzdruck +5 %
+prospective:468__dev0,78,Einspritzdruck +5 %
+prospective:473__dev0,73,Einspritzdruck +5 %
+prospective:483__dev0,49,Einspritzdruck +5 %
+prospective:488__dev0,86,Einspritzdruck +5 %
+prospective:493__dev0,10,Einspritzdruck +5 %
+prospective:498__dev0,35,Einspritzdruck +5 %
+prospective:504__dev0,84,Einspritzdruck +5 %
+prospective:509__dev0,11,Einspritzdruck +5 %
+prospective:515__dev0,68,Einspritzdruck +5 %
+historical:4__dev1,59,Einspritzdruck +10 %
+historical:11__dev1,79,Einspritzdruck +10 %
+historical:17__dev1,4,Einspritzdruck +10 %
+historical:28__dev1,83,Einspritzdruck +10 %
+historical:34__dev1,58,Einspritzdruck +10 %
+historical:40__dev1,32,Einspritzdruck +10 %
+historical:52__dev1,16,Einspritzdruck +10 %
+historical:58__dev1,21,Einspritzdruck +10 %
+historical:65__dev1,72,Einspritzdruck +10 %
+historical:71__dev1,33,Einspritzdruck +10 %
+historical:77__dev1,25,Einspritzdruck +10 %
+historical:82__dev1,27,Einspritzdruck +10 %
+historical:88__dev1,90,Einspritzdruck +10 %
+historical:100__dev1,12,Einspritzdruck +10 %
+historical:106__dev1,6,Einspritzdruck +10 %
+historical:112__dev1,23,Einspritzdruck +10 %
+historical:123__dev1,7,Einspritzdruck +10 %
+historical:128__dev1,46,Einspritzdruck +10 %
+historical:134__dev1,61,Einspritzdruck +10 %
+historical:146__dev1,82,Einspritzdruck +10 %
+historical:152__dev1,5,Einspritzdruck +10 %
+historical:158__dev1,45,Einspritzdruck +10 %
+historical:165__dev1,74,Einspritzdruck +10 %
+historical:171__dev1,41,Einspritzdruck +10 %
+historical:178__dev1,30,Einspritzdruck +10 %
+historical:191__dev1,89,Einspritzdruck +10 %
+historical:197__dev1,40,Einspritzdruck +10 %
+historical:202__dev1,18,Einspritzdruck +10 %
+historical:213__dev1,28,Einspritzdruck +10 %
+historical:220__dev1,76,Einspritzdruck +10 %
+historical:226__dev1,77,Einspritzdruck +10 %
+historical:237__dev1,57,Einspritzdruck +10 %
+historical:243__dev1,63,Einspritzdruck +10 %
+historical:248__dev1,24,Einspritzdruck +10 %
+historical:253__dev1,75,Einspritzdruck +10 %
+historical:258__dev1,34,Einspritzdruck +10 %
+historical:264__dev1,88,Einspritzdruck +10 %
+historical:271__dev1,29,Einspritzdruck +10 %
+historical:282__dev1,52,Einspritzdruck +10 %
+historical:287__dev1,15,Einspritzdruck +10 %
+historical:292__dev1,20,Einspritzdruck +10 %
+historical:298__dev1,69,Einspritzdruck +10 %
+historical:304__dev1,9,Einspritzdruck +10 %
+historical:309__dev1,60,Einspritzdruck +10 %
+historical:315__dev1,64,Einspritzdruck +10 %
+historical:329__dev1,55,Einspritzdruck +10 %
+historical:335__dev1,22,Einspritzdruck +10 %
+historical:341__dev1,14,Einspritzdruck +10 %
+historical:348__dev1,43,Einspritzdruck +10 %
+historical:355__dev1,70,Einspritzdruck +10 %
+historical:361__dev1,80,Einspritzdruck +10 %
+historical:366__dev1,50,Einspritzdruck +10 %
+prospective:371__dev1,47,Einspritzdruck +10 %
+prospective:377__dev1,81,Einspritzdruck +10 %
+prospective:382__dev1,2,Einspritzdruck +10 %
+prospective:392__dev1,13,Einspritzdruck +10 %
+prospective:397__dev1,37,Einspritzdruck +10 %
+prospective:407__dev1,48,Einspritzdruck +10 %
+prospective:412__dev1,51,Einspritzdruck +10 %
+prospective:417__dev1,36,Einspritzdruck +10 %
+prospective:422__dev1,62,Einspritzdruck +10 %
+prospective:429__dev1,67,Einspritzdruck +10 %
+prospective:435__dev1,87,Einspritzdruck +10 %
+prospective:445__dev1,65,Einspritzdruck +10 %
+prospective:451__dev1,53,Einspritzdruck +10 %
+prospective:457__dev1,39,Einspritzdruck +10 %
+prospective:468__dev1,78,Einspritzdruck +10 %
+prospective:473__dev1,73,Einspritzdruck +10 %
+prospective:483__dev1,49,Einspritzdruck +10 %
+prospective:488__dev1,86,Einspritzdruck +10 %
+prospective:493__dev1,10,Einspritzdruck +10 %
+prospective:498__dev1,35,Einspritzdruck +10 %
+prospective:504__dev1,84,Einspritzdruck +10 %
+prospective:509__dev1,11,Einspritzdruck +10 %
+prospective:515__dev1,68,Einspritzdruck +10 %
+historical:4__dev2,59,Nachdruckhöhe −10 %
+historical:11__dev2,79,Nachdruckhöhe −10 %
+historical:17__dev2,4,Nachdruckhöhe −10 %
+historical:28__dev2,83,Nachdruckhöhe −10 %
+historical:34__dev2,58,Nachdruckhöhe −10 %
+historical:40__dev2,32,Nachdruckhöhe −10 %
+historical:52__dev2,16,Nachdruckhöhe −10 %
+historical:58__dev2,21,Nachdruckhöhe −10 %
+historical:65__dev2,72,Nachdruckhöhe −10 %
+historical:71__dev2,33,Nachdruckhöhe −10 %
+historical:77__dev2,25,Nachdruckhöhe −10 %
+historical:82__dev2,27,Nachdruckhöhe −10 %
+historical:88__dev2,90,Nachdruckhöhe −10 %
+historical:100__dev2,12,Nachdruckhöhe −10 %
+historical:106__dev2,6,Nachdruckhöhe −10 %
+historical:112__dev2,23,Nachdruckhöhe −10 %
+historical:123__dev2,7,Nachdruckhöhe −10 %
+historical:128__dev2,46,Nachdruckhöhe −10 %
+historical:134__dev2,61,Nachdruckhöhe −10 %
+historical:146__dev2,82,Nachdruckhöhe −10 %
+historical:152__dev2,5,Nachdruckhöhe −10 %
+historical:158__dev2,45,Nachdruckhöhe −10 %
+historical:165__dev2,74,Nachdruckhöhe −10 %
+historical:171__dev2,41,Nachdruckhöhe −10 %
+historical:178__dev2,30,Nachdruckhöhe −10 %
+historical:191__dev2,89,Nachdruckhöhe −10 %
+historical:197__dev2,40,Nachdruckhöhe −10 %
+historical:202__dev2,18,Nachdruckhöhe −10 %
+historical:213__dev2,28,Nachdruckhöhe −10 %
+historical:220__dev2,76,Nachdruckhöhe −10 %
+historical:226__dev2,77,Nachdruckhöhe −10 %
+historical:237__dev2,57,Nachdruckhöhe −10 %
+historical:243__dev2,63,Nachdruckhöhe −10 %
+historical:248__dev2,24,Nachdruckhöhe −10 %
+historical:253__dev2,75,Nachdruckhöhe −10 %
+historical:258__dev2,34,Nachdruckhöhe −10 %
+historical:264__dev2,88,Nachdruckhöhe −10 %
+historical:271__dev2,29,Nachdruckhöhe −10 %
+historical:282__dev2,52,Nachdruckhöhe −10 %
+historical:287__dev2,15,Nachdruckhöhe −10 %
+historical:292__dev2,20,Nachdruckhöhe −10 %
+historical:298__dev2,69,Nachdruckhöhe −10 %
+historical:304__dev2,9,Nachdruckhöhe −10 %
+historical:309__dev2,60,Nachdruckhöhe −10 %
+historical:315__dev2,64,Nachdruckhöhe −10 %
+historical:329__dev2,55,Nachdruckhöhe −10 %
+historical:335__dev2,22,Nachdruckhöhe −10 %
+historical:341__dev2,14,Nachdruckhöhe −10 %
+historical:348__dev2,43,Nachdruckhöhe −10 %
+historical:355__dev2,70,Nachdruckhöhe −10 %
+historical:361__dev2,80,Nachdruckhöhe −10 %
+historical:366__dev2,50,Nachdruckhöhe −10 %
+prospective:371__dev2,47,Nachdruckhöhe −10 %
+prospective:377__dev2,81,Nachdruckhöhe −10 %
+prospective:382__dev2,2,Nachdruckhöhe −10 %
+prospective:392__dev2,13,Nachdruckhöhe −10 %
+prospective:397__dev2,37,Nachdruckhöhe −10 %
+prospective:407__dev2,48,Nachdruckhöhe −10 %
+prospective:412__dev2,51,Nachdruckhöhe −10 %
+prospective:417__dev2,36,Nachdruckhöhe −10 %
+prospective:422__dev2,62,Nachdruckhöhe −10 %
+prospective:429__dev2,67,Nachdruckhöhe −10 %
+prospective:435__dev2,87,Nachdruckhöhe −10 %
+prospective:445__dev2,65,Nachdruckhöhe −10 %
+prospective:451__dev2,53,Nachdruckhöhe −10 %
+prospective:457__dev2,39,Nachdruckhöhe −10 %
+prospective:468__dev2,78,Nachdruckhöhe −10 %
+prospective:473__dev2,73,Nachdruckhöhe −10 %
+prospective:483__dev2,49,Nachdruckhöhe −10 %
+prospective:488__dev2,86,Nachdruckhöhe −10 %
+prospective:493__dev2,10,Nachdruckhöhe −10 %
+prospective:498__dev2,35,Nachdruckhöhe −10 %
+prospective:504__dev2,84,Nachdruckhöhe −10 %
+prospective:509__dev2,11,Nachdruckhöhe −10 %
+prospective:515__dev2,68,Nachdruckhöhe −10 %
+historical:4__dev3,59,Einspritzvolumenstrom −10 %
+historical:11__dev3,79,Einspritzvolumenstrom −10 %
+historical:17__dev3,4,Einspritzvolumenstrom −10 %
+historical:28__dev3,83,Einspritzvolumenstrom −10 %
+historical:34__dev3,58,Einspritzvolumenstrom −10 %
+historical:40__dev3,32,Einspritzvolumenstrom −10 %
+historical:52__dev3,16,Einspritzvolumenstrom −10 %
+historical:58__dev3,21,Einspritzvolumenstrom −10 %
+historical:65__dev3,72,Einspritzvolumenstrom −10 %
+historical:71__dev3,33,Einspritzvolumenstrom −10 %
+historical:77__dev3,25,Einspritzvolumenstrom −10 %
+historical:82__dev3,27,Einspritzvolumenstrom −10 %
+historical:88__dev3,90,Einspritzvolumenstrom −10 %
+historical:100__dev3,12,Einspritzvolumenstrom −10 %
+historical:106__dev3,6,Einspritzvolumenstrom −10 %
+historical:112__dev3,23,Einspritzvolumenstrom −10 %
+historical:123__dev3,7,Einspritzvolumenstrom −10 %
+historical:128__dev3,46,Einspritzvolumenstrom −10 %
+historical:134__dev3,61,Einspritzvolumenstrom −10 %
+historical:146__dev3,82,Einspritzvolumenstrom −10 %
+historical:152__dev3,5,Einspritzvolumenstrom −10 %
+historical:158__dev3,45,Einspritzvolumenstrom −10 %
+historical:165__dev3,74,Einspritzvolumenstrom −10 %
+historical:171__dev3,41,Einspritzvolumenstrom −10 %
+historical:178__dev3,30,Einspritzvolumenstrom −10 %
+historical:191__dev3,89,Einspritzvolumenstrom −10 %
+historical:197__dev3,40,Einspritzvolumenstrom −10 %
+historical:202__dev3,18,Einspritzvolumenstrom −10 %
+historical:213__dev3,28,Einspritzvolumenstrom −10 %
+historical:220__dev3,76,Einspritzvolumenstrom −10 %
+historical:226__dev3,77,Einspritzvolumenstrom −10 %
+historical:237__dev3,57,Einspritzvolumenstrom −10 %
+historical:243__dev3,63,Einspritzvolumenstrom −10 %
+historical:248__dev3,24,Einspritzvolumenstrom −10 %
+historical:253__dev3,75,Einspritzvolumenstrom −10 %
+historical:258__dev3,34,Einspritzvolumenstrom −10 %
+historical:264__dev3,88,Einspritzvolumenstrom −10 %
+historical:271__dev3,29,Einspritzvolumenstrom −10 %
+historical:282__dev3,52,Einspritzvolumenstrom −10 %
+historical:287__dev3,15,Einspritzvolumenstrom −10 %
+historical:292__dev3,20,Einspritzvolumenstrom −10 %
+historical:298__dev3,69,Einspritzvolumenstrom −10 %
+historical:304__dev3,9,Einspritzvolumenstrom −10 %
+historical:309__dev3,60,Einspritzvolumenstrom −10 %
+historical:315__dev3,64,Einspritzvolumenstrom −10 %
+historical:329__dev3,55,Einspritzvolumenstrom −10 %
+historical:335__dev3,22,Einspritzvolumenstrom −10 %
+historical:341__dev3,14,Einspritzvolumenstrom −10 %
+historical:348__dev3,43,Einspritzvolumenstrom −10 %
+historical:355__dev3,70,Einspritzvolumenstrom −10 %
+historical:361__dev3,80,Einspritzvolumenstrom −10 %
+historical:366__dev3,50,Einspritzvolumenstrom −10 %
+prospective:371__dev3,47,Einspritzvolumenstrom −10 %
+prospective:377__dev3,81,Einspritzvolumenstrom −10 %
+prospective:382__dev3,2,Einspritzvolumenstrom −10 %
+prospective:392__dev3,13,Einspritzvolumenstrom −10 %
+prospective:397__dev3,37,Einspritzvolumenstrom −10 %
+prospective:407__dev3,48,Einspritzvolumenstrom −10 %
+prospective:412__dev3,51,Einspritzvolumenstrom −10 %
+prospective:417__dev3,36,Einspritzvolumenstrom −10 %
+prospective:422__dev3,62,Einspritzvolumenstrom −10 %
+prospective:429__dev3,67,Einspritzvolumenstrom −10 %
+prospective:435__dev3,87,Einspritzvolumenstrom −10 %
+prospective:445__dev3,65,Einspritzvolumenstrom −10 %
+prospective:451__dev3,53,Einspritzvolumenstrom −10 %
+prospective:457__dev3,39,Einspritzvolumenstrom −10 %
+prospective:468__dev3,78,Einspritzvolumenstrom −10 %
+prospective:473__dev3,73,Einspritzvolumenstrom −10 %
+prospective:483__dev3,49,Einspritzvolumenstrom −10 %
+prospective:488__dev3,86,Einspritzvolumenstrom −10 %
+prospective:493__dev3,10,Einspritzvolumenstrom −10 %
+prospective:498__dev3,35,Einspritzvolumenstrom −10 %
+prospective:504__dev3,84,Einspritzvolumenstrom −10 %
+prospective:509__dev3,11,Einspritzvolumenstrom −10 %
+prospective:515__dev3,68,Einspritzvolumenstrom −10 %
+historical:4__dev4,59,"Schneckenvolumen +0,5 cm³"
+historical:11__dev4,79,"Schneckenvolumen +0,5 cm³"
+historical:17__dev4,4,"Schneckenvolumen +0,5 cm³"
+historical:28__dev4,83,"Schneckenvolumen +0,5 cm³"
+historical:34__dev4,58,"Schneckenvolumen +0,5 cm³"
+historical:40__dev4,32,"Schneckenvolumen +0,5 cm³"
+historical:52__dev4,16,"Schneckenvolumen +0,5 cm³"
+historical:58__dev4,21,"Schneckenvolumen +0,5 cm³"
+historical:65__dev4,72,"Schneckenvolumen +0,5 cm³"
+historical:71__dev4,33,"Schneckenvolumen +0,5 cm³"
+historical:77__dev4,25,"Schneckenvolumen +0,5 cm³"
+historical:82__dev4,27,"Schneckenvolumen +0,5 cm³"
+historical:88__dev4,90,"Schneckenvolumen +0,5 cm³"
+historical:100__dev4,12,"Schneckenvolumen +0,5 cm³"
+historical:106__dev4,6,"Schneckenvolumen +0,5 cm³"
+historical:112__dev4,23,"Schneckenvolumen +0,5 cm³"
+historical:123__dev4,7,"Schneckenvolumen +0,5 cm³"
+historical:128__dev4,46,"Schneckenvolumen +0,5 cm³"
+historical:134__dev4,61,"Schneckenvolumen +0,5 cm³"
+historical:146__dev4,82,"Schneckenvolumen +0,5 cm³"
+historical:152__dev4,5,"Schneckenvolumen +0,5 cm³"
+historical:158__dev4,45,"Schneckenvolumen +0,5 cm³"
+historical:165__dev4,74,"Schneckenvolumen +0,5 cm³"
+historical:171__dev4,41,"Schneckenvolumen +0,5 cm³"
+historical:178__dev4,30,"Schneckenvolumen +0,5 cm³"
+historical:191__dev4,89,"Schneckenvolumen +0,5 cm³"
+historical:197__dev4,40,"Schneckenvolumen +0,5 cm³"
+historical:202__dev4,18,"Schneckenvolumen +0,5 cm³"
+historical:213__dev4,28,"Schneckenvolumen +0,5 cm³"
+historical:220__dev4,76,"Schneckenvolumen +0,5 cm³"
+historical:226__dev4,77,"Schneckenvolumen +0,5 cm³"
+historical:237__dev4,57,"Schneckenvolumen +0,5 cm³"
+historical:243__dev4,63,"Schneckenvolumen +0,5 cm³"
+historical:248__dev4,24,"Schneckenvolumen +0,5 cm³"
+historical:253__dev4,75,"Schneckenvolumen +0,5 cm³"
+historical:258__dev4,34,"Schneckenvolumen +0,5 cm³"
+historical:264__dev4,88,"Schneckenvolumen +0,5 cm³"
+historical:271__dev4,29,"Schneckenvolumen +0,5 cm³"
+historical:282__dev4,52,"Schneckenvolumen +0,5 cm³"
+historical:287__dev4,15,"Schneckenvolumen +0,5 cm³"
+historical:292__dev4,20,"Schneckenvolumen +0,5 cm³"
+historical:298__dev4,69,"Schneckenvolumen +0,5 cm³"
+historical:304__dev4,9,"Schneckenvolumen +0,5 cm³"
+historical:309__dev4,60,"Schneckenvolumen +0,5 cm³"
+historical:315__dev4,64,"Schneckenvolumen +0,5 cm³"
+historical:329__dev4,55,"Schneckenvolumen +0,5 cm³"
+historical:335__dev4,22,"Schneckenvolumen +0,5 cm³"
+historical:341__dev4,14,"Schneckenvolumen +0,5 cm³"
+historical:348__dev4,43,"Schneckenvolumen +0,5 cm³"
+historical:355__dev4,70,"Schneckenvolumen +0,5 cm³"
+historical:361__dev4,80,"Schneckenvolumen +0,5 cm³"
+historical:366__dev4,50,"Schneckenvolumen +0,5 cm³"
+prospective:371__dev4,47,"Schneckenvolumen +0,5 cm³"
+prospective:377__dev4,81,"Schneckenvolumen +0,5 cm³"
+prospective:382__dev4,2,"Schneckenvolumen +0,5 cm³"
+prospective:392__dev4,13,"Schneckenvolumen +0,5 cm³"
+prospective:397__dev4,37,"Schneckenvolumen +0,5 cm³"
+prospective:407__dev4,48,"Schneckenvolumen +0,5 cm³"
+prospective:412__dev4,51,"Schneckenvolumen +0,5 cm³"
+prospective:417__dev4,36,"Schneckenvolumen +0,5 cm³"
+prospective:422__dev4,62,"Schneckenvolumen +0,5 cm³"
+prospective:429__dev4,67,"Schneckenvolumen +0,5 cm³"
+prospective:435__dev4,87,"Schneckenvolumen +0,5 cm³"
+prospective:445__dev4,65,"Schneckenvolumen +0,5 cm³"
+prospective:451__dev4,53,"Schneckenvolumen +0,5 cm³"
+prospective:457__dev4,39,"Schneckenvolumen +0,5 cm³"
+prospective:468__dev4,78,"Schneckenvolumen +0,5 cm³"
+prospective:473__dev4,73,"Schneckenvolumen +0,5 cm³"
+prospective:483__dev4,49,"Schneckenvolumen +0,5 cm³"
+prospective:488__dev4,86,"Schneckenvolumen +0,5 cm³"
+prospective:493__dev4,10,"Schneckenvolumen +0,5 cm³"
+prospective:498__dev4,35,"Schneckenvolumen +0,5 cm³"
+prospective:504__dev4,84,"Schneckenvolumen +0,5 cm³"
+prospective:509__dev4,11,"Schneckenvolumen +0,5 cm³"
+prospective:515__dev4,68,"Schneckenvolumen +0,5 cm³"
+historical:4__dev5,59,"Werkzeugöffnung +0,3 s"
+historical:11__dev5,79,"Werkzeugöffnung +0,3 s"
+historical:17__dev5,4,"Werkzeugöffnung +0,3 s"
+historical:28__dev5,83,"Werkzeugöffnung +0,3 s"
+historical:34__dev5,58,"Werkzeugöffnung +0,3 s"
+historical:40__dev5,32,"Werkzeugöffnung +0,3 s"
+historical:52__dev5,16,"Werkzeugöffnung +0,3 s"
+historical:58__dev5,21,"Werkzeugöffnung +0,3 s"
+historical:65__dev5,72,"Werkzeugöffnung +0,3 s"
+historical:71__dev5,33,"Werkzeugöffnung +0,3 s"
+historical:77__dev5,25,"Werkzeugöffnung +0,3 s"
+historical:82__dev5,27,"Werkzeugöffnung +0,3 s"
+historical:88__dev5,90,"Werkzeugöffnung +0,3 s"
+historical:100__dev5,12,"Werkzeugöffnung +0,3 s"
+historical:106__dev5,6,"Werkzeugöffnung +0,3 s"
+historical:112__dev5,23,"Werkzeugöffnung +0,3 s"
+historical:123__dev5,7,"Werkzeugöffnung +0,3 s"
+historical:128__dev5,46,"Werkzeugöffnung +0,3 s"
+historical:134__dev5,61,"Werkzeugöffnung +0,3 s"
+historical:146__dev5,82,"Werkzeugöffnung +0,3 s"
+historical:152__dev5,5,"Werkzeugöffnung +0,3 s"
+historical:158__dev5,45,"Werkzeugöffnung +0,3 s"
+historical:165__dev5,74,"Werkzeugöffnung +0,3 s"
+historical:171__dev5,41,"Werkzeugöffnung +0,3 s"
+historical:178__dev5,30,"Werkzeugöffnung +0,3 s"
+historical:191__dev5,89,"Werkzeugöffnung +0,3 s"
+historical:197__dev5,40,"Werkzeugöffnung +0,3 s"
+historical:202__dev5,18,"Werkzeugöffnung +0,3 s"
+historical:213__dev5,28,"Werkzeugöffnung +0,3 s"
+historical:220__dev5,76,"Werkzeugöffnung +0,3 s"
+historical:226__dev5,77,"Werkzeugöffnung +0,3 s"
+historical:237__dev5,57,"Werkzeugöffnung +0,3 s"
+historical:243__dev5,63,"Werkzeugöffnung +0,3 s"
+historical:248__dev5,24,"Werkzeugöffnung +0,3 s"
+historical:253__dev5,75,"Werkzeugöffnung +0,3 s"
+historical:258__dev5,34,"Werkzeugöffnung +0,3 s"
+historical:264__dev5,88,"Werkzeugöffnung +0,3 s"
+historical:271__dev5,29,"Werkzeugöffnung +0,3 s"
+historical:282__dev5,52,"Werkzeugöffnung +0,3 s"
+historical:287__dev5,15,"Werkzeugöffnung +0,3 s"
+historical:292__dev5,20,"Werkzeugöffnung +0,3 s"
+historical:298__dev5,69,"Werkzeugöffnung +0,3 s"
+historical:304__dev5,9,"Werkzeugöffnung +0,3 s"
+historical:309__dev5,60,"Werkzeugöffnung +0,3 s"
+historical:315__dev5,64,"Werkzeugöffnung +0,3 s"
+historical:329__dev5,55,"Werkzeugöffnung +0,3 s"
+historical:335__dev5,22,"Werkzeugöffnung +0,3 s"
+historical:341__dev5,14,"Werkzeugöffnung +0,3 s"
+historical:348__dev5,43,"Werkzeugöffnung +0,3 s"
+historical:355__dev5,70,"Werkzeugöffnung +0,3 s"
+historical:361__dev5,80,"Werkzeugöffnung +0,3 s"
+historical:366__dev5,50,"Werkzeugöffnung +0,3 s"
+prospective:371__dev5,47,"Werkzeugöffnung +0,3 s"
+prospective:377__dev5,81,"Werkzeugöffnung +0,3 s"
+prospective:382__dev5,2,"Werkzeugöffnung +0,3 s"
+prospective:392__dev5,13,"Werkzeugöffnung +0,3 s"
+prospective:397__dev5,37,"Werkzeugöffnung +0,3 s"
+prospective:407__dev5,48,"Werkzeugöffnung +0,3 s"
+prospective:412__dev5,51,"Werkzeugöffnung +0,3 s"
+prospective:417__dev5,36,"Werkzeugöffnung +0,3 s"
+prospective:422__dev5,62,"Werkzeugöffnung +0,3 s"
+prospective:429__dev5,67,"Werkzeugöffnung +0,3 s"
+prospective:435__dev5,87,"Werkzeugöffnung +0,3 s"
+prospective:445__dev5,65,"Werkzeugöffnung +0,3 s"
+prospective:451__dev5,53,"Werkzeugöffnung +0,3 s"
+prospective:457__dev5,39,"Werkzeugöffnung +0,3 s"
+prospective:468__dev5,78,"Werkzeugöffnung +0,3 s"
+prospective:473__dev5,73,"Werkzeugöffnung +0,3 s"
+prospective:483__dev5,49,"Werkzeugöffnung +0,3 s"
+prospective:488__dev5,86,"Werkzeugöffnung +0,3 s"
+prospective:493__dev5,10,"Werkzeugöffnung +0,3 s"
+prospective:498__dev5,35,"Werkzeugöffnung +0,3 s"
+prospective:504__dev5,84,"Werkzeugöffnung +0,3 s"
+prospective:509__dev5,11,"Werkzeugöffnung +0,3 s"
+prospective:515__dev5,68,"Werkzeugöffnung +0,3 s"
+historical:4__dev6,59,"Werkzeugöffnung +0,6 s"
+historical:11__dev6,79,"Werkzeugöffnung +0,6 s"
+historical:17__dev6,4,"Werkzeugöffnung +0,6 s"
+historical:28__dev6,83,"Werkzeugöffnung +0,6 s"
+historical:34__dev6,58,"Werkzeugöffnung +0,6 s"
+historical:40__dev6,32,"Werkzeugöffnung +0,6 s"
+historical:52__dev6,16,"Werkzeugöffnung +0,6 s"
+historical:58__dev6,21,"Werkzeugöffnung +0,6 s"
+historical:65__dev6,72,"Werkzeugöffnung +0,6 s"
+historical:71__dev6,33,"Werkzeugöffnung +0,6 s"
+historical:77__dev6,25,"Werkzeugöffnung +0,6 s"
+historical:82__dev6,27,"Werkzeugöffnung +0,6 s"
+historical:88__dev6,90,"Werkzeugöffnung +0,6 s"
+historical:100__dev6,12,"Werkzeugöffnung +0,6 s"
+historical:106__dev6,6,"Werkzeugöffnung +0,6 s"
+historical:112__dev6,23,"Werkzeugöffnung +0,6 s"
+historical:123__dev6,7,"Werkzeugöffnung +0,6 s"
+historical:128__dev6,46,"Werkzeugöffnung +0,6 s"
+historical:134__dev6,61,"Werkzeugöffnung +0,6 s"
+historical:146__dev6,82,"Werkzeugöffnung +0,6 s"
+historical:152__dev6,5,"Werkzeugöffnung +0,6 s"
+historical:158__dev6,45,"Werkzeugöffnung +0,6 s"
+historical:165__dev6,74,"Werkzeugöffnung +0,6 s"
+historical:171__dev6,41,"Werkzeugöffnung +0,6 s"
+historical:178__dev6,30,"Werkzeugöffnung +0,6 s"
+historical:191__dev6,89,"Werkzeugöffnung +0,6 s"
+historical:197__dev6,40,"Werkzeugöffnung +0,6 s"
+historical:202__dev6,18,"Werkzeugöffnung +0,6 s"
+historical:213__dev6,28,"Werkzeugöffnung +0,6 s"
+historical:220__dev6,76,"Werkzeugöffnung +0,6 s"
+historical:226__dev6,77,"Werkzeugöffnung +0,6 s"
+historical:237__dev6,57,"Werkzeugöffnung +0,6 s"
+historical:243__dev6,63,"Werkzeugöffnung +0,6 s"
+historical:248__dev6,24,"Werkzeugöffnung +0,6 s"
+historical:253__dev6,75,"Werkzeugöffnung +0,6 s"
+historical:258__dev6,34,"Werkzeugöffnung +0,6 s"
+historical:264__dev6,88,"Werkzeugöffnung +0,6 s"
+historical:271__dev6,29,"Werkzeugöffnung +0,6 s"
+historical:282__dev6,52,"Werkzeugöffnung +0,6 s"
+historical:287__dev6,15,"Werkzeugöffnung +0,6 s"
+historical:292__dev6,20,"Werkzeugöffnung +0,6 s"
+historical:298__dev6,69,"Werkzeugöffnung +0,6 s"
+historical:304__dev6,9,"Werkzeugöffnung +0,6 s"
+historical:309__dev6,60,"Werkzeugöffnung +0,6 s"
+historical:315__dev6,64,"Werkzeugöffnung +0,6 s"
+historical:329__dev6,55,"Werkzeugöffnung +0,6 s"
+historical:335__dev6,22,"Werkzeugöffnung +0,6 s"
+historical:341__dev6,14,"Werkzeugöffnung +0,6 s"
+historical:348__dev6,43,"Werkzeugöffnung +0,6 s"
+historical:355__dev6,70,"Werkzeugöffnung +0,6 s"
+historical:361__dev6,80,"Werkzeugöffnung +0,6 s"
+historical:366__dev6,50,"Werkzeugöffnung +0,6 s"
+prospective:371__dev6,47,"Werkzeugöffnung +0,6 s"
+prospective:377__dev6,81,"Werkzeugöffnung +0,6 s"
+prospective:382__dev6,2,"Werkzeugöffnung +0,6 s"
+prospective:392__dev6,13,"Werkzeugöffnung +0,6 s"
+prospective:397__dev6,37,"Werkzeugöffnung +0,6 s"
+prospective:407__dev6,48,"Werkzeugöffnung +0,6 s"
+prospective:412__dev6,51,"Werkzeugöffnung +0,6 s"
+prospective:417__dev6,36,"Werkzeugöffnung +0,6 s"
+prospective:422__dev6,62,"Werkzeugöffnung +0,6 s"
+prospective:429__dev6,67,"Werkzeugöffnung +0,6 s"
+prospective:435__dev6,87,"Werkzeugöffnung +0,6 s"
+prospective:445__dev6,65,"Werkzeugöffnung +0,6 s"
+prospective:451__dev6,53,"Werkzeugöffnung +0,6 s"
+prospective:457__dev6,39,"Werkzeugöffnung +0,6 s"
+prospective:468__dev6,78,"Werkzeugöffnung +0,6 s"
+prospective:473__dev6,73,"Werkzeugöffnung +0,6 s"
+prospective:483__dev6,49,"Werkzeugöffnung +0,6 s"
+prospective:488__dev6,86,"Werkzeugöffnung +0,6 s"
+prospective:493__dev6,10,"Werkzeugöffnung +0,6 s"
+prospective:498__dev6,35,"Werkzeugöffnung +0,6 s"
+prospective:504__dev6,84,"Werkzeugöffnung +0,6 s"
+prospective:509__dev6,11,"Werkzeugöffnung +0,6 s"
+prospective:515__dev6,68,"Werkzeugöffnung +0,6 s"
+historical:4__dev7,59,Auswerferhub −10 %
+historical:11__dev7,79,Auswerferhub −10 %
+historical:17__dev7,4,Auswerferhub −10 %
+historical:28__dev7,83,Auswerferhub −10 %
+historical:34__dev7,58,Auswerferhub −10 %
+historical:40__dev7,32,Auswerferhub −10 %
+historical:52__dev7,16,Auswerferhub −10 %
+historical:58__dev7,21,Auswerferhub −10 %
+historical:65__dev7,72,Auswerferhub −10 %
+historical:71__dev7,33,Auswerferhub −10 %
+historical:77__dev7,25,Auswerferhub −10 %
+historical:82__dev7,27,Auswerferhub −10 %
+historical:88__dev7,90,Auswerferhub −10 %
+historical:100__dev7,12,Auswerferhub −10 %
+historical:106__dev7,6,Auswerferhub −10 %
+historical:112__dev7,23,Auswerferhub −10 %
+historical:123__dev7,7,Auswerferhub −10 %
+historical:128__dev7,46,Auswerferhub −10 %
+historical:134__dev7,61,Auswerferhub −10 %
+historical:146__dev7,82,Auswerferhub −10 %
+historical:152__dev7,5,Auswerferhub −10 %
+historical:158__dev7,45,Auswerferhub −10 %
+historical:165__dev7,74,Auswerferhub −10 %
+historical:171__dev7,41,Auswerferhub −10 %
+historical:178__dev7,30,Auswerferhub −10 %
+historical:191__dev7,89,Auswerferhub −10 %
+historical:197__dev7,40,Auswerferhub −10 %
+historical:202__dev7,18,Auswerferhub −10 %
+historical:213__dev7,28,Auswerferhub −10 %
+historical:220__dev7,76,Auswerferhub −10 %
+historical:226__dev7,77,Auswerferhub −10 %
+historical:237__dev7,57,Auswerferhub −10 %
+historical:243__dev7,63,Auswerferhub −10 %
+historical:248__dev7,24,Auswerferhub −10 %
+historical:253__dev7,75,Auswerferhub −10 %
+historical:258__dev7,34,Auswerferhub −10 %
+historical:264__dev7,88,Auswerferhub −10 %
+historical:271__dev7,29,Auswerferhub −10 %
+historical:282__dev7,52,Auswerferhub −10 %
+historical:287__dev7,15,Auswerferhub −10 %
+historical:292__dev7,20,Auswerferhub −10 %
+historical:298__dev7,69,Auswerferhub −10 %
+historical:304__dev7,9,Auswerferhub −10 %
+historical:309__dev7,60,Auswerferhub −10 %
+historical:315__dev7,64,Auswerferhub −10 %
+historical:329__dev7,55,Auswerferhub −10 %
+historical:335__dev7,22,Auswerferhub −10 %
+historical:341__dev7,14,Auswerferhub −10 %
+historical:348__dev7,43,Auswerferhub −10 %
+historical:355__dev7,70,Auswerferhub −10 %
+historical:361__dev7,80,Auswerferhub −10 %
+historical:366__dev7,50,Auswerferhub −10 %
+prospective:371__dev7,47,Auswerferhub −10 %
+prospective:377__dev7,81,Auswerferhub −10 %
+prospective:382__dev7,2,Auswerferhub −10 %
+prospective:392__dev7,13,Auswerferhub −10 %
+prospective:397__dev7,37,Auswerferhub −10 %
+prospective:407__dev7,48,Auswerferhub −10 %
+prospective:412__dev7,51,Auswerferhub −10 %
+prospective:417__dev7,36,Auswerferhub −10 %
+prospective:422__dev7,62,Auswerferhub −10 %
+prospective:429__dev7,67,Auswerferhub −10 %
+prospective:435__dev7,87,Auswerferhub −10 %
+prospective:445__dev7,65,Auswerferhub −10 %
+prospective:451__dev7,53,Auswerferhub −10 %
+prospective:457__dev7,39,Auswerferhub −10 %
+prospective:468__dev7,78,Auswerferhub −10 %
+prospective:473__dev7,73,Auswerferhub −10 %
+prospective:483__dev7,49,Auswerferhub −10 %
+prospective:488__dev7,86,Auswerferhub −10 %
+prospective:493__dev7,10,Auswerferhub −10 %
+prospective:498__dev7,35,Auswerferhub −10 %
+prospective:504__dev7,84,Auswerferhub −10 %
+prospective:509__dev7,11,Auswerferhub −10 %
+prospective:515__dev7,68,Auswerferhub −10 %

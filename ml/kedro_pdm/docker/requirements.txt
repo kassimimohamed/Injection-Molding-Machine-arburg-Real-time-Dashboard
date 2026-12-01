@@ -1,0 +1,4 @@
+# Kedro (die Paketstände des Modells stehen in constraints.txt und werden zuerst installiert)
+kedro==1.0.0
+kedro-datasets[pandas-parquetdataset,pandas-csvdataset,pickle-pickledataset,json-jsondataset]==7.0.0
+kedro-viz==11.1.0

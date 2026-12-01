@@ -1,0 +1,9 @@
+# Parameter der Kedro-Schicht. Alle Modellparameter stehen in ../config.yaml (Datensatz pdm_config, einzige Quelle).
+
+inference:
+  splits: [test_seen_recipe, test_unseen_recipe]   # Beispieleingang: normale Testzyklen in der Originalaufzeichnung
+
+explanation:                                       # wie im Bewertungsdienst
+  background_size: 100
+  background_seed: 0
+  seed: 0

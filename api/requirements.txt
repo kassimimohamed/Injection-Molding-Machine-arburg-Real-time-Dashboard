@@ -1,0 +1,22 @@
+# Modellumgebung (gleiche Stände wie beim Training von Modell T5, ../ml/requirements.txt)
+numpy==1.26.4
+pandas==2.1.4
+scipy==1.12.0
+scikit-learn==1.4.2
+joblib==1.5.3
+pyarrow==18.1.0
+pyyaml==6.0.3
+shap==0.49.1
+# Produktqualität (Merkmale der Messkurven)
+tsfresh==0.20.2
+# Dienst und Datenbanken
+fastapi==0.141.1
+uvicorn==0.52.3
+psycopg[binary]==3.3.4
+influxdb-client==1.50.0
+python-dotenv==1.2.2
+python-dateutil==2.9.0.post0
+openpyxl==3.1.5
+# Maschinenassistent (Suche in der eigenen Maschinendokumentation)
+fastembed==0.7.4
+pgvector==0.4.2

@@ -1,0 +1,304 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-09-27T17:52:07.305526+00:00",
+  "model_version": "quality_grouped_shadow_v5",
+  "status": "SHADOW_ONLY",
+  "promotion_allowed": false,
+  "selected_model": "extra_trees_leaf5",
+  "decision_threshold": 0.5750000000000001,
+  "development_cycles": 444,
+  "recipe_groups": 135,
+  "outer_folds": [
+    {
+      "fold": 1,
+      "model": "extra_trees_leaf5",
+      "threshold": 0.42500000000000004,
+      "train_groups": 109,
+      "validation_groups": 26,
+      "cycles": 83,
+      "good_cycles": 14,
+      "bad_cycles": 69,
+      "balanced_accuracy": 0.6920289855072463,
+      "recall_bad": 0.8840579710144928,
+      "specificity_good": 0.5,
+      "recall_bad_ci95": [
+        0.787542594696838,
+        0.9400650185782384
+      ],
+      "specificity_good_ci95": [
+        0.26799202452413634,
+        0.7320079754758637
+      ],
+      "mcc": 0.37375349332274826,
+      "roc_auc": 0.8203933747412009,
+      "average_precision_bad": 0.9556718866179272,
+      "brier_score": 0.11023168609286686,
+      "confusion_matrix_0good_1bad": [
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          61
+        ]
+      ]
+    },
+    {
+      "fold": 2,
+      "model": "extra_trees_leaf5",
+      "threshold": 0.55,
+      "train_groups": 108,
+      "validation_groups": 27,
+      "cycles": 93,
+      "good_cycles": 24,
+      "bad_cycles": 69,
+      "balanced_accuracy": 0.9782608695652174,
+      "recall_bad": 0.9565217391304348,
+      "specificity_good": 1.0,
+      "recall_bad_ci95": [
+        0.8797879725062087,
+        0.9851040961037877
+      ],
+      "specificity_good_ci95": [
+        0.8620237953250198,
+        1.0
+      ],
+      "mcc": 0.9220854330774995,
+      "roc_auc": 0.9951690821256038,
+      "average_precision_bad": 0.9983636855791331,
+      "brier_score": 0.029932343058202436,
+      "confusion_matrix_0good_1bad": [
+        [
+          24,
+          0
+        ],
+        [
+          3,
+          66
+        ]
+      ]
+    },
+    {
+      "fold": 3,
+      "model": "extra_trees_leaf5",
+      "threshold": 0.5750000000000001,
+      "train_groups": 106,
+      "validation_groups": 29,
+      "cycles": 93,
+      "good_cycles": 21,
+      "bad_cycles": 72,
+      "balanced_accuracy": 0.9067460317460317,
+      "recall_bad": 0.8611111111111112,
+      "specificity_good": 0.9523809523809523,
+      "recall_bad_ci95": [
+        0.762868127494437,
+        0.9227726922970102
+      ],
+      "specificity_good_ci95": [
+        0.7733063992587743,
+        0.9915440121901735
+      ],
+      "mcc": 0.7276094212499316,
+      "roc_auc": 0.9212962962962963,
+      "average_precision_bad": 0.9515170030304646,
+      "brier_score": 0.08004534178924885,
+      "confusion_matrix_0good_1bad": [
+        [
+          20,
+          1
+        ],
+        [
+          10,
+          62
+        ]
+      ]
+    },
+    {
+      "fold": 4,
+      "model": "extra_trees_leaf5",
+      "threshold": 0.6000000000000001,
+      "train_groups": 108,
+      "validation_groups": 27,
+      "cycles": 92,
+      "good_cycles": 12,
+      "bad_cycles": 80,
+      "balanced_accuracy": 0.94375,
+      "recall_bad": 0.8875,
+      "specificity_good": 1.0,
+      "recall_bad_ci95": [
+        0.7998178190762713,
+        0.9396731305336952
+      ],
+      "specificity_good_ci95": [
+        0.7575059933447593,
+        1.0
+      ],
+      "mcc": 0.7121396331779724,
+      "roc_auc": 0.9822916666666668,
+      "average_precision_bad": 0.9973699428262564,
+      "brier_score": 0.05790475103154629,
+      "confusion_matrix_0good_1bad": [
+        [
+          12,
+          0
+        ],
+        [
+          9,
+          71
+        ]
+      ]
+    },
+    {
+      "fold": 5,
+      "model": "extra_trees_leaf5",
+      "threshold": 0.4,
+      "train_groups": 109,
+      "validation_groups": 26,
+      "cycles": 83,
+      "good_cycles": 10,
+      "bad_cycles": 73,
+      "balanced_accuracy": 0.8657534246575342,
+      "recall_bad": 0.9315068493150684,
+      "specificity_good": 0.8,
+      "recall_bad_ci95": [
+        0.8494789495941523,
+        0.9703909613481619
+      ],
+      "specificity_good_ci95": [
+        0.49016247153664183,
+        0.9433178485456247
+      ],
+      "mcc": 0.6551777357498109,
+      "roc_auc": 0.9698630136986301,
+      "average_precision_bad": 0.9958749425783172,
+      "brier_score": 0.06202896510011888,
+      "confusion_matrix_0good_1bad": [
+        [
+          8,
+          2
+        ],
+        [
+          5,
+          68
+        ]
+      ]
+    }
+  ],
+  "metrics": {
+    "cycles": 444,
+    "good_cycles": 81,
+    "bad_cycles": 363,
+    "balanced_accuracy": 0.8900622385470871,
+    "recall_bad": 0.9035812672176309,
+    "specificity_good": 0.8765432098765432,
+    "recall_bad_ci95": [
+      0.8688562434693066,
+      0.9298539157965617
+    ],
+    "specificity_good_ci95": [
+      0.7874492676202322,
+      0.9315388408812825
+    ],
+    "mcc": 0.7067217277856561,
+    "roc_auc": 0.9293099343604394,
+    "average_precision_bad": 0.9697943987709912,
+    "brier_score": 0.06723602665480416,
+    "confusion_matrix_0good_1bad": [
+      [
+        71,
+        10
+      ],
+      [
+        35,
+        328
+      ]
+    ],
+    "balanced_accuracy_recipe_bootstrap_ci95": [
+      0.823619451082977,
+      0.9406142431825016
+    ],
+    "calibrated_brier_score": 0.0581547551355171,
+    "constant_prevalence_brier": 0.14915084002921838
+  },
+  "gates": [
+    {
+      "name": "recipe_disjoint_nested_validation",
+      "status": "PASS",
+      "criterion": "No recipe overlaps outer or inner folds",
+      "evidence": null
+    },
+    {
+      "name": "raw_feature_provenance",
+      "status": "PASS",
+      "criterion": "Label-independent features; learned transforms fit inside folds",
+      "evidence": null
+    },
+    {
+      "name": "balanced_accuracy",
+      "status": "PASS",
+      "criterion": "Nested balanced accuracy >= 0.80",
+      "evidence": 0.8900622385470871
+    },
+    {
+      "name": "bad_recall_lower_bound",
+      "status": "PASS",
+      "criterion": "95% Wilson lower bound >= 0.85",
+      "evidence": [
+        0.8688562434693066,
+        0.9298539157965617
+      ]
+    },
+    {
+      "name": "good_specificity_lower_bound",
+      "status": "PASS",
+      "criterion": "95% Wilson lower bound >= 0.70",
+      "evidence": [
+        0.7874492676202322,
+        0.9315388408812825
+      ]
+    },
+    {
+      "name": "worst_fold",
+      "status": "FAIL",
+      "criterion": "Every recipe-held-out fold balanced accuracy >= 0.70",
+      "evidence": 0.6920289855072463
+    },
+    {
+      "name": "probability_skill",
+      "status": "PASS",
+      "criterion": "Brier below constant-prevalence reference",
+      "evidence": 0.06723602665480416
+    },
+    {
+      "name": "prospective_frozen_model",
+      "status": "NOT_ESTABLISHED",
+      "criterion": "Evaluate the identical frozen artifact on new independently labeled production runs",
+      "evidence": null
+    }
+  ],
+  "artifact_sha256": "06ab434ab92676f1b2ebcc875de7ad8a3342532c606e7ea5b819b57ec3dba6c3",
+  "source_sha256": "0500d7831c437252b7fc63a0759eb773056ff6c2dcddcd78b0ccecd1930120cd",
+  "limitations": [
+    "Earlier all-label optimization used the historical test cycles; no fresh test claim is possible.",
+    "This report estimates the nested selection procedure, not the final refit artifact.",
+    "Recipe-group bootstrap accounts for recipe dependence; Wilson intervals are cycle-level diagnostics.",
+    "Calibration comparison is diagnostic; the shadow candidate retains its inner-selected uncalibrated threshold.",
+    "New chronological production runs with independently measured quality are required for promotion."
+  ],
+  "coverage": {
+    "labeled_development_cycles": 452,
+    "evaluated_cycles": 444,
+    "excluded_missing_recipe_cycles": [
+      983,
+      987,
+      992,
+      993,
+      994,
+      995,
+      999,
+      1000
+    ],
+    "exclusion_reason": "Label source ID absent from recipe table; grouping cannot be verified."
+  }
+}

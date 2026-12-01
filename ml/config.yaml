@@ -1,0 +1,158 @@
+# Alle Parameter des finalen Modells T5 an einer Stelle (Verfahren wie T3/T4; Labels wie T4, korrigierte
+# Aufzeichnungsfenster). Frühere Stände: archive/t3/config_t3.yaml, archive/t4/config_t4.yaml.
+# Änderungen verändern das Ergebnis.
+
+seed: 42
+
+paths:
+  raw_data: data/derived/dataset_t5.parquet            # T5: Labels wie T4, Aufzeichnungsfenster korrigiert (pdm.window)
+  frozen_model: models/frozen_t5
+  results: results
+
+data:
+  # Messgrafik-Signale (hochfrequent), Prozessgrößen und Einstellwerte (Rezeptur)
+  high_frequency_signals:
+    - einspritzdruck_ist_bar
+    - schneckenvolumen_ist_cm3
+    - auswerferweg_ist_mm
+    - einspritzstrom_ist_cm3_per_s
+    - werkzeuggeschwindigkeit_ist_mm_per_s
+    - auswerfergeschwindigkeit_ist_mm_per_s
+    - werkzeugkraft_ist_kn
+    - werkzeugweg_ist_mm
+    - druckmesssystem_3_ist_bar
+    - temperaturmesssystem_5_ist_degc
+  process_signals:
+    - influx_zykluszeit_istwert_s
+    - influx_dosierzeit_s
+    - influx_oeltemperatur_degc
+    - influx_temperaturen_heizzone_5_degc
+    - influx_spannung_v
+    - influx_werkzeugsicherungszeit_s
+  recipe_setpoints:            # Rezeptur = Tupel der Zyklusmediane dieser fünf Einstellwerte
+    - heizzone_5_setpoint_cycle
+    - influx_nachdruckhoehe_1_bar
+    - influx_nachdruckzeit_s
+    - influx_restkuehlzeit_s
+    - influx_einspritzstrom_2_cm3_per_s
+  melt_temperature_levels: [210.0, 235.0, 260.0]
+  recording_limit_s: 25.0               # Paketlänge der Aufzeichnung
+  minimum_cycle_coverage_fraction: 0.90  # Aufzeichnung gilt als abgeschnitten, wenn kürzer
+  # In T3 als abgeschnitten ausgeschlossen; mit der Regel auf dem heutigen Datenstand nicht reproduzierbar
+  # (Verifikation des T3-Laufs). Die T3-Entscheidung wird unverändert übernommen.
+  documented_t3_exclusions:
+    live_pipeline:5503: recording ends before the machine cycle ends
+    live_pipeline:5527: recording ends before the machine cycle ends
+    live_pipeline:5528: recording ends before the machine cycle ends
+    # T5: Nach dem Auffüllen auf 25 s erkennt die Regel kurze Aufzeichnungen nicht mehr; die Entscheidung der Regel auf
+    # der Originalaufzeichnung (T4, 3,8 s) wird übernommen (wie scripts/t5/t5_config.py).
+    prospective:1060: recording ends before the machine cycle ends (original recording, before padding)
+
+split:
+  unseen_recipe_share: 0.15        # je Aufnahmeperiode ≈ 15 % der normalen Zyklen in vollständig neuen Rezepturen
+  overshoot_share: 0.25            # Kontingent darf um höchstens ein Viertel überschritten werden …
+  overshoot_min_cycles: 2          # … mindestens aber um 2 Zyklen
+  min_cycles_known_recipe: 5       # Rezepturen mit weniger Zyklen nur im Training
+  train_share: 0.60                # chronologisch: früh = Training
+  validation_share: 0.20           # Mitte = Validierung, Rest = Test (bekannte Rezepturen)
+  min_train_cycles: 3
+  min_validation_cycles: 1
+
+features:
+  stroke_speed_limit: 300.0        # mm/s; Schnitt am Schließhub des Folgezyklus
+  cycle_time_after_ejection_s: 2.09
+
+selection:
+  excluded_sensors: ["Druckmesssystem 3", "Temperaturmesssystem 5"]
+  max_distinct_values: 3
+  quasi_constant_share: 0.95
+  jump_ratio: 0.05                 # IQR / (P95 − P5) < 0,05 → Sprungmerkmal
+  residual_jump_ratio: 0.05
+  duplicate_abs_spearman: 0.999
+
+residualize:
+  fallback_divisor: 3.29           # (P95 − P5) / 3,29, falls IQR ≈ 0
+  clip_fence_iqr: 3.0              # Kappung Q1 − 3·IQR / Q3 + 3·IQR (logarithmisch)
+  regressor:
+    family: HistGradientBoosting
+    learning_rate: 0.1
+    max_depth: 3
+    max_iter: 200
+    early_stopping: false
+    random_state: 42
+  n_folds: 5                       # GroupKFold nach Rezeptur
+
+pca:
+  explained_variance: 0.95
+
+models:
+  autoencoder_seeds: [42, 43, 44]
+  autoencoder_max_iter: 500
+  grids:
+    LOF:
+      n_neighbors: [3, 5, 10, 15, 20, 35, 50]
+      metric: [euclidean, manhattan]
+    Isolation Forest:
+      n_estimators: [300, 600]
+      max_samples: [0.5, 0.7, 1.0]
+      max_features: [0.5, 1.0]
+    OCSVM:
+      nu: [0.01, 0.02, 0.03, 0.05, 0.10, 0.15, 0.20]
+      gamma: [scale, 0.003, 0.01, 0.03]
+    Autoencoder:
+      hidden_layer_sizes: [[16, 4, 16], [32, 8, 32], [64, 16, 64], [64, 32, 8, 32, 64]]
+      alpha: [1.0e-5, 1.0e-4, 1.0e-3, 1.0e-2]
+
+thresholds:
+  n_repeats: 20                    # 20 zweifache Aufteilungen der Validierungsrezepturen (Seeds 0–19)
+  selection_quantile: 0.95         # Wahl der Einstellung bei q 0,95
+  simplicity_margin: 0.02          # MCC-Abstand, innerhalb dessen die einfachste Einstellung gewählt wird
+  quantiles: [0.95, 0.96, 0.97, 0.975, 0.98, 0.985, 0.99]
+  target_fpr: 0.05
+  bootstrap_resamples: 1000
+
+criteria:
+  fpr_known_max: 0.05
+  fpr_new_max: 0.10
+  mcc_min: 0.30
+  roc_auc_min: 0.80
+  coverage_min: 4
+  coverage_detection_min: 0.50
+  max_abs_rho: 0.30
+  threshold_cv_max: 0.20
+  nozzle_recall_min: 0.90
+
+deviations:
+  # Synthetische Abweichungen auf Rohkurvenebene; Einstellwerte bleiben unverändert.
+  validation:                      # 8 Stufen, Validierung (T3)
+    - {name: "Einspritzdruck +5 %", type: pressure, value: 1.05}
+    - {name: "Einspritzdruck +10 %", type: pressure, value: 1.10}
+    - {name: "Nachdruckhöhe −10 %", type: holding_pressure, value: 0.90}
+    - {name: "Einspritzvolumenstrom −10 %", type: flow, value: 0.90}
+    - {name: "Schneckenvolumen +0,5 cm³", type: screw_volume, value: 0.5}
+    - {name: "Werkzeugöffnung +0,3 s", type: opening_delay, value: 0.3}
+    - {name: "Werkzeugöffnung +0,6 s", type: opening_delay, value: 0.6}
+    - {name: "Auswerferhub −10 %", type: ejector, value: 0.90}
+  coverage_levels:                 # Referenzstufen für die Abdeckung (Validierung)
+    - "Einspritzdruck +10 %"
+    - "Nachdruckhöhe −10 %"
+    - "Einspritzvolumenstrom −10 %"
+    - "Schneckenvolumen +0,5 cm³"
+    - "Werkzeugöffnung +0,6 s"
+    - "Auswerferhub −10 %"
+  test:                            # 6 Typen × 4 Stufen, Test (T3); ref = Referenzstufe der Kriterien
+    # Prozentstufen werden wie in T3 als Faktor 1 ± v/100 gebildet.
+    Einspritzdruck: {type: pressure, sign: 1, values: [2.5, 5, 10, 15], unit: "%", ref: "+10 %"}
+    Nachdruck: {type: holding_pressure, sign: -1, values: [5, 10, 15, 20], unit: "%", ref: "−10 %"}
+    Einspritzvolumenstrom: {type: flow, sign: -1, values: [5, 10, 15, 20], unit: "%", ref: "−10 %"}
+    Schneckenvolumen: {type: screw_volume, sign: 1, values: [0.25, 0.5, 1.0, 1.5], unit: "cm³", ref: "+0.5 cm³"}
+    Werkzeugöffnung: {type: opening_delay, sign: 1, values: [0.15, 0.3, 0.6, 1.0], unit: "s", ref: "+0.6 s"}
+    Auswerferhub: {type: ejector, sign: -1, values: [2.5, 5, 10, 20], unit: "%", ref: "−10 %"}
+
+final_model:                     # T5 (results/t5/checks.md, Schritt 4–5); maßgeblich: models/frozen_t5/thresholds.json
+  variant: A
+  family: Autoencoder
+  params: {hidden_layer_sizes: [64, 16, 64], alpha: 0.01}
+  quantile: 0.975
+  threshold: 0.7413806884848664
+  comparison: ["A / LOF", "B / T² + SPE"]
