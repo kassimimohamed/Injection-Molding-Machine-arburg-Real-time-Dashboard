@@ -1,6 +1,6 @@
 # ARBURG PdM – Edge-AI-Zustandsüberwachung einer Spritzgießmaschine
 
-**English summary.** Real-time condition monitoring and predictive maintenance for an ARBURG ALLROUNDER 370 A
+Real-time condition monitoring and predictive maintenance for an ARBURG ALLROUNDER 370 A
 injection moulding machine, running at the edge (PC or Raspberry Pi 5) with Docker Compose. One pipeline from the
 machine to the browser:
 
